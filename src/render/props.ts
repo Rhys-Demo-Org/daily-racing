@@ -6,8 +6,7 @@
 //   cone tree  two grass cones (shaded facets show deep-green) on a trunk that reads dark-dirt
 //   ramp       wedge from RampInstance: dark-dirt slope with rally-red/cream chevrons (geometry)
 //   pickup     lone mustard cube, clearly smaller than a bale (sides show dirt), on the dirt ribbon
-import type { PropKind, RampInstance } from '../sim/types.ts';
-import { HAY_BALE_LENGTH, HAY_BALE_WIDTH, TYRE_STACK_RADIUS } from '../sim/track.ts';
+import { HAY_BALE_LENGTH, HAY_BALE_WIDTH, TYRE_STACK_RADIUS, type PropKind, type RampInstance } from '../sim/index.ts';
 import { MeshBuilder, type Vec3 } from './geometry.ts';
 
 type Pt = [number, number];

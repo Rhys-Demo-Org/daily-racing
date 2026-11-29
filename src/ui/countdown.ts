@@ -2,7 +2,7 @@
 // that holds and slides up and off. Start lights below pop on one per beat. The game loop calls
 // show() from sim state every frame; repeated calls with the same value do nothing.
 import { tokens } from '@tokens';
-import { TICK_HZ, type RaceView } from '../sim/types.ts';
+import { TICK_HZ, type RaceView } from '../sim/index.ts';
 import './components.css';
 import './countdown.css';
 import { h } from './dom.ts';

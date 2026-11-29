@@ -14,7 +14,7 @@
 //   └─ dust     pooled puffs
 // Static geometry is baked in world space, so static objects never update their matrices.
 import { Group, Matrix4, Scene, Vector2, type BufferGeometry, type Mesh, type PerspectiveCamera, type WebGLRenderer } from 'three';
-import type { CarView, PropKind, TrackLayout } from '../sim/types.ts';
+import type { CarView, PropKind, TrackLayout } from '../sim/index.ts';
 import { countdownOffsetEast, createCameraRig } from './camera.ts';
 import { buildCar, CAR, poseCar, type CarLivery, type CarObject } from './car.ts';
 import { createDust } from './dust.ts';

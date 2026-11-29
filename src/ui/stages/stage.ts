@@ -73,7 +73,7 @@ export function stageTrack(): { id: string; name: string; laps: number; outline:
 }
 
 /** A car parked on the centreline `at` (0..1) of the way round the lap. */
-export function carOnTrack(centre: readonly [number, number][], at: number): CarView {
+function carOnTrack(centre: readonly [number, number][], at: number): CarView {
   const [x, z] = centre[Math.floor(at * centre.length) % centre.length] ?? [0, 0];
   return { x, y: 0, z, heading: 0, pitch: 0, speed: 0, slip: 0, surface: 'dirt', airborne: false };
 }

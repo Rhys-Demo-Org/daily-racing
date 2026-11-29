@@ -20,10 +20,10 @@ import { LADDER_INDEX, PALETTE_HEX, paletteIndex } from '@tokens';
 type MaterialKind = 'toon' | 'flat' | 'hull' | 'crease';
 
 /** Direction TO the light (UI_RULES §9): west −0.55, south −0.25, up 0.8. +x east, +y up, +z south. */
-export const LIGHT_DIRECTION: Readonly<Vector3> = new Vector3(-0.55, 0.8, -0.25).normalize();
+const LIGHT_DIRECTION: Readonly<Vector3> = new Vector3(-0.55, 0.8, -0.25).normalize();
 
 /** Toon thresholds on N·L (UI_RULES §9): ≥ 0.7 base colour, ≥ −0.6 one rung down, else two rungs. */
-export const TOON_STEPS = { base: 0.7, oneRung: -0.6 } as const;
+const TOON_STEPS = { base: 0.7, oneRung: -0.6 } as const;
 
 /**
  * UI_RULES §8: "Top faces take the base colour". A face whose world normal has y ≥ this is a top

@@ -1,7 +1,7 @@
 // The world: track, cars and race state, advanced one fixed tick at a time.
 import type { CarInput, CarView, RaceView, TrackData } from './types.ts';
 import type { CarState } from './car.ts';
-import { carView, createCar, stepCars } from './car.ts';
+import { carView, carViewInto, createCar, stepCars } from './car.ts';
 import type { RacerState } from './race.ts';
 import {
   COUNTDOWN_TICKS,
@@ -132,6 +132,11 @@ export function stepWorld(world: World, inputs: readonly CarInput[]): void {
 /** Views of every car, in car index order (0 = player). */
 export function carViews(world: World): CarView[] {
   return world.cars.map((car) => carView(car, world.track));
+}
+
+/** carViews(world) written into `out` (one view per car, as carViews made them) in place. */
+export function carViewsInto(world: World, out: CarView[]): void {
+  for (let i = 0; i < world.cars.length; i++) carViewInto(world.cars[i] as CarState, world.track, out[i] as CarView);
 }
 
 /** Race state for the HUD. */

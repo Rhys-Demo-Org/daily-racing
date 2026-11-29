@@ -1,0 +1,49 @@
+{
+  "backlogId": null,
+  "title": "Sim imports via the barrel, unused exports dropped, fewer per-tick allocations",
+  "summary": "Tonight's refactor sends every render, UI and input import of the sim through src/sim/index.ts. It also drops `export` from ten names that only their own file uses, deletes one CSS declaration that never applies, and removes per-tick allocations in game.ts: CarView buffers are swapped and refilled in place, and play() reuses its RaceView. Nothing changes at runtime except fewer allocations. The values are the same, the expressions are computed in the same order, and each car's carView/visualPose still runs once per car per tick, so replays, bot laps, scene geometry and stage DOM and styles stay identical. Net src/ growth is a small amount from the performance item only, and no open PR touches these files.",
+  "acceptanceCriteria": [],
+  "closestExisting": [],
+  "items": [
+    "C023",
+    "C045",
+    "C054",
+    "C058",
+    "C057",
+    "C061",
+    "C043"
+  ],
+  "expectedFiles": [
+    "src/sim/index.ts",
+    "src/render/props.ts",
+    "src/render/scene.ts",
+    "src/render/track.ts",
+    "src/ui/race-ui.ts",
+    "src/ui/format.ts",
+    "src/ui/results-screen.ts",
+    "src/input/index.ts",
+    "src/render/geometry.ts",
+    "src/render/outline.ts",
+    "src/render/car.ts",
+    "src/render/camera.ts",
+    "src/render/materials/index.ts",
+    "src/ui/stages/stage.ts",
+    "src/content/tracks.ts",
+    "src/ui/screens.css",
+    "src/game.ts",
+    "src/sim/world.ts"
+  ],
+  "supersedes": [],
+  "playtest": {
+    "whatYoullSee": "Nothing should look or feel different. Tonight only tidies imports and exports, deletes one CSS line that never applied, and reuses memory for car positions each tick. Cars, camera, dust, HUD, minimap, results and pause screens should all look and behave exactly as before.",
+    "howToTest": [
+      "Race a full race on each track: the six cars drive, jump and slide as before, and the camera follows smoothly.",
+      "Watch the minimap and the position panel during a race: the dots track the cars and position changes bump as before.",
+      "Kick up dust on dirt and land a ramp jump: the dust puffs and car tilt look the same.",
+      "Finish a race: the results screen's spacing between the stripe, title, table and buttons is unchanged.",
+      "Pause and resume a race: the pause card looks and behaves as before.",
+      "Finish Hay Loop: Pine Ridge unlocks on the track select as before, and stays unlocked after a reload.",
+      "On Dust Bowl, grab a pickup box and fire the boost: it works as before."
+    ]
+  }
+}

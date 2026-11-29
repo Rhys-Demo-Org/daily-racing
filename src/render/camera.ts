@@ -35,7 +35,7 @@ export const CAMERA = {
 const DEG = Math.PI / 180;
 
 /** Frame width in world units for a viewport aspect ratio. */
-export function frameWidthFor(aspect: number): number {
+function frameWidthFor(aspect: number): number {
   return aspect >= CAMERA.mobileMinAspect ? CAMERA.frameWidth.mobile : CAMERA.frameWidth.desktop;
 }
 

@@ -1,7 +1,7 @@
 // Combined player input: keyboard + on-screen touch controls + gamepad → one CarInput per sim step.
 // `action` (power-up) comes from Space or the action touch control and is present only when pressed.
 // Depends on the sim only for the CarInput type.
-import type { CarInput } from '../sim/types.ts';
+import type { CarInput } from '../sim/index.ts';
 import { clampSteer, createConfirmEdge, readGamepads } from './gamepad.ts';
 import { createKeyboard } from './keyboard.ts';
 import { createTouchInput, type TouchListener, type TouchZone } from './touch.ts';

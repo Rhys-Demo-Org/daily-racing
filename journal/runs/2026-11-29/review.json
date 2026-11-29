@@ -1,0 +1,67 @@
+{
+  "reviewers": {
+    "R1": "ok",
+    "R2": "ok",
+    "R3": "ok",
+    "R4": "ok",
+    "R5": "ok"
+  },
+  "findings": [
+    {
+      "id": "R3-1",
+      "reviewer": "R3",
+      "severity": "minor",
+      "file": "src/sim/car.ts",
+      "line": 159,
+      "claim": "The diff adds `carViewInto`, which repeats the whole body of `carView` (lines 142-156): the same forwardSpeed/visualPose calls and the same list of nine CarView fields. Tonight is about cutting duplication, but this adds a second copy, so a new CarView field now has to be added in two places.",
+      "evidence": "car.ts:142-156 `export function carView(car, track) { const speed = forwardSpeed(car); visualPose(car, track, speed); return { x: car.x, y: pose.y, z: car.z, heading: car.heading, pitch: pose.pitch, speed, slip: car.slip, surface: car.surface, airborne: car.airborne }; }` and car.ts:159-171 `export function carViewInto(car, track, out) { const speed = forwardSpeed(car); visualPose(car, track, speed); out.x = car.x; out.y = pose.y; out.z = car.z; out.heading = car.heading; out.pitch = pose.pitch; out.speed = speed; out.slip = car.slip; out.surface = car.surface; out.airborne = car.airborne; }`. Here is what goes wrong: add a tenth field to CarView and update only carView. The type check still passes in carViewInto because the field is never assigned on an existing object. game.ts:206's buffers then keep the value from startRace's first carViews forever.",
+      "suggestedFix": "Make carView a wrapper over the in-place writer: `export function carView(car: CarState, track: Track): CarView { const out = {} as CarView; carViewInto(car, track, out); return out; }`. Keys are written in the same order (x, y, z, heading, pitch, speed, slip, surface, airborne), so the values, key order and JSON output stay the same, and the field list lives in one place."
+    },
+    {
+      "id": "R5-1",
+      "reviewer": "R5",
+      "severity": "major",
+      "file": "src/game.ts",
+      "line": 203,
+      "claim": "Add a pinning test. Nothing runs the new prev/curr buffer swap in tick() and the distinct `curr` copy in startRace (line 297) in a way that checks the interpolation input. Every gate and game test draws with t=1, which reads only r.curr, and every createGame test mocks scene.update as a no-op. If prev and curr aliased the same array, or the swap went the wrong way, every gate would still pass, but the cars would stop being interpolated in the real rAF loop.",
+      "evidence": "tick(): `const views = r.prev; r.prev = r.curr; r.curr = views; carViewsInto(r.world, views);` and startRace: `prev: views, curr: views.map((v) => ({ ...v }))`. The only reader of r.prev is `interpolate(r.drawn, r.prev, r.curr, t)` in draw() (game.ts:212). play()/step() always end with `draw(r, 1, 0)`, and at t=1 interpolate gives o = c whatever p is. Only frame() passes a fractional t (`draw(r, accumulator / DT, dt)`, line 258). Every createGame test mocks `createRaceScene: () => ({ update() {}, ... })` (e.g. tests/game/pause.test.ts:13, six-car-race.test.ts:13), so nothing looks at the drawn views. Trace: change startRace back to `curr: views`. After the first tick, prev === curr === the same array forever, so interpolate draws curr at every t. Unit tests, G2/G3 (sim only), P1 (stages) and P2 (static scene/posed frames) all stay green. tests/sim/car-views-into.test.ts only tests the sim function with its own hand-made swap, not game.ts.",
+      "suggestedFix": "Add a new test such as tests/game/interpolated-frame.test.ts. Mock src/render/index.ts with a createRaceScene whose update(cars) keeps a copy of `cars`. Stub requestAnimationFrame to collect callbacks, as pause.test.ts does. Call startRace({seed}), then freeze() and step(1) and read a = state().cars. Then step(1) and read b = state().cars. Call resume() and drive two rAF callbacks with now = 0 and now = 1000*DT*1.5, so one tick runs and leaves accumulator/DT = 0.5. Assert that the last update's cars[0].x equals the lerp between the two latest state().cars x values at 0.5, and that it is not simply the current value."
+    }
+  ],
+  "rulings": [
+    {
+      "id": "R3-1",
+      "status": "verified",
+      "method": "trace",
+      "testFile": null,
+      "trace": "src/sim/car.ts:142-156 carView: `const speed = forwardSpeed(car); visualPose(car, track, speed); return { x: car.x, y: pose.y, z: car.z, heading: car.heading, pitch: pose.pitch, speed, slip: car.slip, surface: car.surface, airborne: car.airborne };`. The diff adds src/sim/car.ts:159-171 carViewInto, which has the same two calls and assigns the same nine fields in the same order onto `out`. Both functions do the same job: work out a car's CarView from CarState plus `pose`. carViews (world.ts:134) uses one and carViewsInto (world.ts:138) uses the other, and game.ts uses both: startRace calls carViews(world) to seed the buffers, and tick() calls carViewsInto to refill them. carViewInto takes `out: CarView` and assigns to its properties, so if a field is added to CarView, tsc does not require carViewInto to write it. The buffers made by startRace's carViews would then keep that field's first-tick value for the rest of the race. If carView is rewritten as a wrapper over carViewInto, the nine field writes live in one place and the key order and values stay the same.",
+      "reason": "This is real duplication that the diff adds: two copies of the CarView field list, and the type checker does not keep them in step. It is in scope, since the spec's performance item added it and the night is a cleanup night. The fix that makes carView a wrapper keeps the values and key order the same."
+    },
+    {
+      "id": "R5-1",
+      "status": "dropped",
+      "method": "none",
+      "testFile": null,
+      "trace": "Read game.ts tick() (lines 194-207): views = r.prev; r.prev = r.curr; r.curr = views; carViewsInto(r.world, views). This is a correct swap: after it, prev holds the previous tick's views and curr holds the new ones in the other buffer. startRace (lines 293-297) makes curr a separate copy of views, so prev and curr never point to the same array. interpolate (lines 86-98) reads prev and curr into drawn, which is its own buffer. The pinning test the finding suggests would pass on this branch.",
+      "reason": "The finding asks for more test coverage. It does not show a defect: the swap and the separate buffers are correct, so no test can fail on this branch because of a real problem."
+    }
+  ],
+  "fixes": [
+    {
+      "id": "R3-1",
+      "status": "fixed",
+      "summary": "In src/sim/car.ts, carView no longer has its own copy of the forwardSpeed/visualPose calls and the nine-field object literal. It now creates `const out = {} as CarView`, calls carViewInto(car, track, out) and returns out. The field list lives only in carViewInto, so a new CarView field gets added in one place. The fields are written in the same order as before (x, y, z, heading, pitch, speed, slip, surface, airborne), with the same calls in the same order, so values, key order and JSON output don't change. Replays, bot laps and views are unaffected. This is a duplication fix that changes no behaviour, so no red/green test is possible: the existing tests/sim/car-views-into.test.ts already checks that carViews and carViewsInto agree. src/ is net 8 lines smaller. `pnpm typecheck` passes. tests/sim and tests/game pass: 45 files, 283 tests. In the full `pnpm test` run, 147 of 155 files passed. The 8 that failed were Chromium browser tests in tests/ui, with errors like \"Target crashed\" and \"clock.pauseAt: Cannot fast-forward to the past\", and a different set failed on each run. I re-ran each of those 10 browser test files one at a time and all passed, so the failures look like load from running many browsers in parallel, not this change.",
+      "tests": [],
+      "commit": "3e9e51e48db86aa5fe425bfe1bffcc3540d51eb7",
+      "kept": true
+    }
+  ],
+  "notes": [],
+  "checked": {
+    "R1": 8,
+    "R2": 16,
+    "R3": 11,
+    "R4": 6,
+    "R5": 8
+  }
+}

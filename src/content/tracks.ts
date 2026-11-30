@@ -31,7 +31,7 @@ export const TRACK_LOCKS: Readonly<Record<string, { afterFinishOn: string }>> = 
 };
 
 /** The localStorage key set once the player has finished a race on a track. */
-export function finishedKey(trackId: string): string {
+function finishedKey(trackId: string): string {
   return `racer.finished.${trackId}`;
 }
 

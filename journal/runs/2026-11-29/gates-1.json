@@ -1,0 +1,75 @@
+{
+  "branchSha": "d0a4e88efb62d81cafadd8df0e5d175d8d74b99f",
+  "mainSha": "14c584452f7c03752cd904f4e7ae958b832eca8b",
+  "startedAt": "2026-11-29T02:09:20Z",
+  "durationMs": 37810,
+  "pass": true,
+  "maintenance": true,
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Build, types & unit tests",
+      "pass": true,
+      "durationMs": 37269,
+      "summary": "typecheck, build ok; 865/865 tests passed (main 864)",
+      "details": ""
+    },
+    {
+      "id": "G2",
+      "name": "Bot laps",
+      "pass": true,
+      "durationMs": 2244,
+      "summary": "bends 15.48 s (+0.0%), dust-bowl 17.30 s (+0.0%), hay-loop 53.61 s (+0.0%), pine-ridge 28.18 s (+0.0%); worst step 0.515",
+      "details": ""
+    },
+    {
+      "id": "G3",
+      "name": "Physics replays",
+      "pass": true,
+      "durationMs": 1334,
+      "summary": "5 replays reproduce main's end states (exact)",
+      "details": ""
+    },
+    {
+      "id": "G8",
+      "name": "Protected files",
+      "pass": true,
+      "durationMs": 759,
+      "summary": "only allowed paths changed; manifest and tokens match",
+      "details": ""
+    },
+    {
+      "id": "P1",
+      "name": "Screens unchanged (DOM + styles)",
+      "pass": true,
+      "durationMs": 27629,
+      "summary": "58 stage snapshot(s) (DOM + computed styles) identical to main",
+      "details": ""
+    },
+    {
+      "id": "P2",
+      "name": "Scene geometry unchanged",
+      "pass": true,
+      "durationMs": 3085,
+      "summary": "geometry identical to main: 4 track scene(s) and 6 car(s), 616 objects",
+      "details": ""
+    },
+    {
+      "id": "M1",
+      "name": "Maintenance limits",
+      "pass": true,
+      "durationMs": 0,
+      "summary": "21 files, 96 lines, net src +21 (limits 40 / 1500 / ≤ 150)",
+      "details": "",
+      "limits": {
+        "pass": true,
+        "files": 21,
+        "lines": 96,
+        "srcAdded": 46,
+        "srcDeleted": 25,
+        "netSrc": 21,
+        "problems": []
+      }
+    }
+  ]
+}

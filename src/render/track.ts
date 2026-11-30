@@ -2,7 +2,7 @@
 // so they use the flat material and need no hull (see outline.ts groundMesh). There is no grass mesh:
 // the renderer's clear colour is the grass.
 import type { BufferGeometry } from 'three';
-import type { TrackLayout } from '../sim/types.ts';
+import type { TrackLayout } from '../sim/index.ts';
 import type { PaletteName } from '@tokens';
 import { MeshBuilder } from './geometry.ts';
 

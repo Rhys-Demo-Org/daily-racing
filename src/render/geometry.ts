@@ -14,10 +14,10 @@ import { paletteIndex, type PaletteName } from '@tokens';
 export type Vec3 = readonly [number, number, number];
 
 /** A face colour: fixed, or chosen from the face's outward normal. */
-export type Paint = PaletteName | ((normal: Vector3) => PaletteName);
+type Paint = PaletteName | ((normal: Vector3) => PaletteName);
 
 /** Lathe profile point: [radius, y]. */
-export type ProfilePoint = readonly [number, number];
+type ProfilePoint = readonly [number, number];
 
 const _a = new Vector3();
 const _b = new Vector3();

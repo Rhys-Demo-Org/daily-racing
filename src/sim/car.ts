@@ -140,19 +140,24 @@ export function forwardSpeed(car: CarState): number {
 
 /** Read-only view for render/UI. */
 export function carView(car: CarState, track: Track): CarView {
+  const out = {} as CarView;
+  carViewInto(car, track, out);
+  return out;
+}
+
+/** carView written into `out` in place: the same values, without allocating. */
+export function carViewInto(car: CarState, track: Track, out: CarView): void {
   const speed = forwardSpeed(car);
   visualPose(car, track, speed);
-  return {
-    x: car.x,
-    y: pose.y,
-    z: car.z,
-    heading: car.heading,
-    pitch: pose.pitch,
-    speed,
-    slip: car.slip,
-    surface: car.surface,
-    airborne: car.airborne,
-  };
+  out.x = car.x;
+  out.y = pose.y;
+  out.z = car.z;
+  out.heading = car.heading;
+  out.pitch = pose.pitch;
+  out.speed = speed;
+  out.slip = car.slip;
+  out.surface = car.surface;
+  out.airborne = car.airborne;
 }
 
 /**

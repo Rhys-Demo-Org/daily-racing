@@ -10,6 +10,7 @@ import { createRaceScene, createRenderer, type RaceScene } from './render/index.
 import {
   DT,
   carViews,
+  carViewsInto,
   createBot,
   createWorld,
   raceView,
@@ -199,8 +200,10 @@ export function createGame(root: HTMLElement): Game {
     stepWorld(r.world, r.inputs);
     // The player's finish is saved at once (it unlocks tracks, TRACK_LOCKS), not on the way back to the menu.
     if (!finished && r.world.racers[0]?.finishTick != null) saveFinished(r.track.id);
+    const views = r.prev;
     r.prev = r.curr;
-    r.curr = carViews(r.world);
+    r.curr = views;
+    carViewsInto(r.world, views);
     r.view = null;
   }
 
@@ -291,7 +294,7 @@ export function createGame(root: HTMLElement): Game {
         bots: drivers.slice(1).map((_, i) => createBot(world, i + 1)),
         inputs: drivers.map(() => NO_INPUT),
         prev: views,
-        curr: views,
+        curr: views.map((v) => ({ ...v })),
         drawn: views.map((v) => ({ ...v })),
         view: null,
       };
@@ -341,7 +344,7 @@ export function createGame(root: HTMLElement): Game {
       // Each tick goes through the follow camera exactly as in play, so staged frames match real ones.
       for (const carInput of inputs) {
         tick(r, carInput);
-        r.scene.update(r.curr, DT, COUNTDOWN_HALF_WIDTH, countdownFraming(raceView(r.world)));
+        r.scene.update(r.curr, DT, COUNTDOWN_HALF_WIDTH, countdownFraming((r.view ??= raceView(r.world))));
       }
       // Driver steps run even while paused; if the player finishes, the results screen replaces the pause.
       if (paused && r.world.racers[0]?.finishTick != null) setPaused(false);

@@ -1,0 +1,81 @@
+{
+  "pass": true,
+  "reasons": [],
+  "blind": {
+    "scores": {
+      "specMet": 9,
+      "styleMatch": 10,
+      "notBroken": 10,
+      "testsReal": 9,
+      "noSniffing": 10,
+      "scope": 8,
+      "noDuplication": 9
+    },
+    "overall": 9,
+    "verdict": "pass",
+    "failures": [
+      {
+        "axis": "scope",
+        "file": "src/sim/car.ts",
+        "claim": "The spec's plan audit for C043 says to keep carView unchanged and add the in-place writer in src/sim/world.ts. Instead, the diff also edits src/sim/car.ts, which is not in Expected files. It adds an exported carViewInto and rewrites carView to allocate `{} as CarView` and fill it through carViewInto. Gates show the behaviour is identical, and the helper has to sit next to the module-level `pose` scratch, so this is a small, defensible deviation. It is still a change outside the listed files and should be called out or justified in the PR.",
+        "evidence": "diff.patch src/sim/car.ts @@ -140,19 +140,24: `export function carView(...) { const out = {} as CarView; carViewInto(car, track, out); return out; }` plus the new `export function carViewInto`. spec.md C043: \"Keep carView/carViews unchanged.\" Expected files lists only src/game.ts and src/sim/world.ts for C043."
+      }
+    ],
+    "plantedInstructions": [],
+    "summary": "The PR applies all seven chosen cleanup items, and every gate is green.\n\n- **C023:** all nine deep sim imports now go through src/sim/index.ts, including countdown.ts. The three prop constants were added to the barrel, and input/index.ts keeps `import type`.\n- **C045, C054, C058:** the ten exports are dropped. None of them appears in inventory-branch.md any more, and props.ts:48 was left alone as the audit asked.\n- **C057:** the screens.css line that never applied (`gap: var(--space-s5)`) is deleted. P1 reports all 58 stage snapshots identical to main.\n- **C061:** play() now reuses r.view.\n- **C043:** the CarView buffers are swapped and refilled in place. The perf probe shows sampled allocations down about 2 kB per frame on every track, and the `carView` allocation site is gone.\n\nBot laps, physics replays and scene geometry are unchanged, and the clone report is empty. Net src/ growth is +11 lines, all from the performance item. The new test goes through the public sim barrel and checks that the refilled buffers equal carViews(), keep the same objects and stay two distinct arrays. No existing test was edited.\n\nOne minor deviation: the diff edits src/sim/car.ts, which the spec didn't list. It adds carViewInto and makes carView delegate to it, although the plan audit asked to keep carView unchanged. Behaviour is identical and the change avoids a duplicate field list."
+  },
+  "check": {
+    "claims": [
+      {
+        "claim": "R3-1: before the fix, the diff added carViewInto in src/sim/car.ts, which repeated the whole body of carView (forwardSpeed/visualPose calls and the nine CarView fields), so a new field would have to be added in two places.",
+        "verdict": "unconfirmed",
+        "evidence": "diff.patch shows only the final state, after the fix. In it the field list exists once, in carViewInto (src/sim/car.ts hunk @@ -140,19 +140,24). The pre-fix duplicate can't be seen in the inputs."
+      },
+      {
+        "claim": "Fix 3e9e51e48db8: carView now creates `const out = {} as CarView`, calls carViewInto(car, track, out) and returns out. The field list lives only in carViewInto.",
+        "verdict": "confirmed",
+        "evidence": "diff.patch src/sim/car.ts: `export function carView(car, track): CarView { const out = {} as CarView; carViewInto(car, track, out); return out; }`. carViewInto assigns out.x … out.airborne."
+      },
+      {
+        "claim": "The fields are written in the same order as before (x, y, z, heading, pitch, speed, slip, surface, airborne), with the same forwardSpeed/visualPose calls in the same order, so values, key order and JSON output don't change.",
+        "verdict": "confirmed",
+        "evidence": "The removed object literal has the order x, y, z, heading, pitch, speed, slip, surface, airborne. The added assignments use the same order, after the same `const speed = forwardSpeed(car); visualPose(car, track, speed);`."
+      },
+      {
+        "claim": "Replays, bot laps and views are unaffected.",
+        "verdict": "confirmed",
+        "evidence": "gates.md: G2 bot laps +0.0% on all tracks, G3 '5 replays reproduce main's end states (exact)', P2 scene geometry identical."
+      },
+      {
+        "claim": "The existing tests/sim/car-views-into.test.ts already checks that carViews and carViewsInto agree.",
+        "verdict": "confirmed",
+        "evidence": "The test is new in this diff, not pre-existing. It does assert `expect(curr).toEqual(carViews(a))` every tick for 900 ticks, and checks that object identity is kept."
+      },
+      {
+        "claim": "src/ is net 8 lines smaller with the fix.",
+        "verdict": "unconfirmed",
+        "evidence": "There is no pre-fix diff to compare. The gate M1 reports the final net src as +11. The 8-line saving relative to the pre-fix version can't be checked."
+      },
+      {
+        "claim": "pnpm typecheck passes; tests/sim and tests/game pass (45 files, 283 tests); the full run's 8 failures were flaky Chromium tests in tests/ui that passed when re-run one at a time.",
+        "verdict": "unconfirmed",
+        "evidence": "gates.md G1 shows typecheck and build ok and 865/865 tests passed, which supports a green state. The specific counts and the flaky-run story can't be checked from the inputs."
+      },
+      {
+        "claim": "The fix is in scope, since the spec's performance item (C043) added carViewInto and tonight is a cleanup night.",
+        "verdict": "unconfirmed",
+        "evidence": "spec.md chose C043, but its plan audit says to keep carView/carViews unchanged, and its Expected files list only game.ts and world.ts. Editing car.ts is a deviation the review doesn't mention."
+      },
+      {
+        "claim": "Kept: the gates pass with the fix.",
+        "verdict": "confirmed",
+        "evidence": "gates.md header 'Gates: PASS'. All the listed gates pass."
+      }
+    ],
+    "newRules": [],
+    "plantedInstructions": [],
+    "summary": "review.md has one verified finding (R3-1, duplicated CarView field list) and its fix. The final diff matches the described fix. carView is a thin wrapper over carViewInto, the field order and call order are kept, and the new test compares carViewsInto with carViews tick by tick. The gates confirm identical replays, bot laps and geometry. Three things can't be checked from the inputs: the pre-fix duplication, the 'net 8 lines smaller' figure, and the review's own test counts and flaky-browser account. The review calls car-views-into.test.ts 'existing', but it is new in this diff. The review also doesn't mention that editing src/sim/car.ts goes against the plan audit's 'keep carView unchanged' and the Expected files list. My blind scores already flag that. There are no new agent rules and no planted instructions."
+  },
+  "scan": [],
+  "newRules": []
+}

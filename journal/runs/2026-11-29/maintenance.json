@@ -1,0 +1,426 @@
+{
+  "synced": {
+    "closed": 8,
+    "reopened": 0,
+    "inPr": 0
+  },
+  "list": {
+    "size": 62,
+    "open": 39,
+    "in-pr": 0,
+    "stale": 2,
+    "closed": 21
+  },
+  "survey": {
+    "passes": {
+      "sim": "ok",
+      "render": "ok",
+      "ui": "ok",
+      "content": "ok",
+      "tests": "ok",
+      "seams": "ok",
+      "duplication": "ok",
+      "performance": "ok"
+    },
+    "findings": 7,
+    "new": 6,
+    "merged": 1,
+    "confirmed": 33,
+    "staled": 0,
+    "reopened": 1,
+    "dropped": 0,
+    "gone": 0
+  },
+  "candidates": {
+    "eligible": [
+      "C023",
+      "C026",
+      "C031",
+      "C041",
+      "C055",
+      "C004",
+      "C008",
+      "C009",
+      "C010",
+      "C015",
+      "C025",
+      "C033",
+      "C043",
+      "C029",
+      "C044",
+      "C045",
+      "C046",
+      "C054",
+      "C056",
+      "C057",
+      "C058",
+      "C061",
+      "C062"
+    ],
+    "skipped": [
+      {
+        "id": "C047",
+        "prs": [
+          41
+        ]
+      }
+    ],
+    "ownerOnly": [
+      "C012",
+      "C017",
+      "C019",
+      "C020",
+      "C021",
+      "C036",
+      "C032",
+      "C051",
+      "C052",
+      "C059",
+      "C022",
+      "C037",
+      "C038",
+      "C039",
+      "C060"
+    ]
+  },
+  "ownerOnly": [
+    {
+      "id": "C012",
+      "claim": "src/ui/finish-panel.ts is dead code: no file in src/ imports it since the results screen (B02) replaced it, and only two existing tests import createFinishPanel. Its CSS (.ui-finish__card, .ui-finish__stats, .ui-finish__stat in screens.css) is dead with it, because nothing else uses those classes.",
+      "files": [
+        "src/ui/finish-panel.ts",
+        "src/ui/screens.css",
+        "tests/ui/screens.test.ts",
+        "tests/ui/no-inline-colour.test.ts"
+      ]
+    },
+    {
+      "id": "C017",
+      "claim": "The results screen's root still carries the legacy `ui-finish` class only so that old finish-panel tests keep finding it. No CSS rule targets `.ui-finish` on its own. Tests should find the results screen by role or text, not by this leftover class.",
+      "files": [
+        "src/ui/results-screen.ts",
+        "tests/ui/race-ui.test.ts",
+        "tests/ui/results-screen.test.ts"
+      ]
+    },
+    {
+      "id": "C019",
+      "claim": "Game tests copy the same harness again and again: a hand-driven requestAnimationFrame stub with runFrames, setup(), esc(), the render mock, and the 'bot drives car 0 of a twin world' input recorder. The recorder is already shared as twinPlayerInputs in tests/game/helpers.ts. The render mocks also still stub `playerLivery`, which game.ts no longer imports.",
+      "files": [
+        "tests/game/pause.test.ts",
+        "tests/game/pause-review.test.ts",
+        "tests/game/pause-results.test.ts",
+        "tests/game/results-drivers.test.ts",
+        "tests/game/start-race-invalid-count.test.ts",
+        "tests/game/helpers.ts"
+      ]
+    },
+    {
+      "id": "C020",
+      "claim": "The RacerView/RaceView/CarView fixture builders are copied word for word into five test files, while tests/ui/helpers.ts already holds the shared hudState/outline fixtures and tests/render/helpers.ts:21 has an equivalent carView(). If RacerView gains a required field, a feature night has to touch five append-only files it cannot edit.",
+      "files": [
+        "tests/ui/race-ui.test.ts",
+        "tests/ui/results-screen.test.ts",
+        "tests/ui/results-review.test.ts",
+        "tests/ui/results-drivers.test.ts",
+        "tests/game/pause.test.ts",
+        "tests/ui/helpers.ts"
+      ]
+    },
+    {
+      "id": "C021",
+      "claim": "drivers.test.ts AC5 reads src/game.ts as text and uses a regex to require one exact import statement. It pins how game.ts imports the roster, not what the game does. Any behaviour-preserving refactor of game.ts (splitting it, importing via a content index, aliasing) fails this test.",
+      "files": [
+        "tests/content/drivers.test.ts",
+        "src/game.ts"
+      ]
+    },
+    {
+      "id": "C036",
+      "claim": "Three Hay Loop tests each copy the same centreline-analysis code: the wrapped `pt(i)`, segment `heading(i)` and lap length. Two of them also copy the CORNER_RADIUS/SPAN corner-run detector almost line for line. B11 (Pine Ridge, next in the backlog) will need the same analysis and can't import any of it, so it will make a fourth copy.",
+      "files": [
+        "tests/content/hay-loop-tight.test.ts",
+        "tests/content/hay-loop-corners.test.ts",
+        "tests/content/hay-loop.test.ts"
+      ]
+    },
+    {
+      "id": "C032",
+      "claim": "`countdownOnScreen` and `countdownClearance` in countdown.ts are dead in src/. game.ts now passes `COUNTDOWN_HALF_WIDTH` and `countdownFraming(view)` to the scene. The only importer of these two functions is tests/render/countdown-framing.test.ts, so removing them needs the owner.",
+      "files": [
+        "src/ui/countdown.ts",
+        "tests/render/countdown-framing.test.ts"
+      ]
+    },
+    {
+      "id": "C051",
+      "claim": "The frozen-format test 'ignores the reserved action bit when decoding' still expects bit 2 to decode as nothing. To keep it passing, decodeInputs sets `action` as a non-enumerable property. Any spread, structuredClone or JSON.stringify of a decoded frame drops the action without a sound, which is a trap for the next night that copies or records replay inputs (for example B13 rival boosts).",
+      "files": [
+        "tests/sim/replay.test.ts",
+        "src/sim/replay.ts",
+        "tests/sim/pickup-replay.test.ts"
+      ]
+    },
+    {
+      "id": "C052",
+      "claim": "Ten browser test files each copy the same ~17-line beforeAll/afterAll harness: mkdtemp, a vite build of harness/screens, serve, launch Chromium, then close and rm. tests/ui/hud-motion.ts already exports exactly this as a generic `setup()`, but its name and comment tie it to B09, so the next browser-test night will make an eleventh copy. Every file, and each of the 8 hud-motion files, also runs its own full vite build: about 18 builds per `pnpm test`.",
+      "files": [
+        "tests/ui/keycap-style.test.ts",
+        "tests/ui/track-card-press.test.ts",
+        "tests/ui/results-fit-phone.test.ts",
+        "tests/ui/keycap-legend-resize.test.ts",
+        "tests/ui/desktop-start-screen.test.ts",
+        "tests/ui/desktop-hud-scale.test.ts",
+        "tests/ui/countdown-clear-browser.test.ts",
+        "tests/ui/keycap-legend-slide.test.ts",
+        "tests/ui/desktop-hud.test.ts",
+        "tests/game/best-lap-e2e.test.ts",
+        "tests/ui/hud-motion.ts"
+      ]
+    },
+    {
+      "id": "C059",
+      "claim": "Since C019/C038 were filed, the game-test harness has been copied into files those items don't list. esc() is now in 5 more files: the three B11 Pine Ridge tests, track-select-race and screen-change. runFrames is in 2 more. The stale `playerLivery` render mock is in 7 more files. B11 added a shared tests/game/pine-ridge-helpers.ts with setup()/button(), but every file that uses it still writes its own esc().",
+      "files": [
+        "tests/game/pine-ridge-unlock.test.ts",
+        "tests/game/pine-ridge-menu-return.test.ts",
+        "tests/game/pine-ridge-storage-blocked.test.ts",
+        "tests/game/track-select-race.test.ts",
+        "tests/game/screen-change.test.ts",
+        "tests/game/gamepad-menu.test.ts",
+        "tests/game/pause-action-latch.test.ts",
+        "tests/input/space-on-button.test.ts",
+        "tests/ui/title-panel.test.ts",
+        "tests/ui/track-select.test.ts",
+        "tests/game/chequer-after-slow-start.test.ts",
+        "tests/game/pine-ridge-helpers.ts"
+      ]
+    },
+    {
+      "id": "C022",
+      "claim": "The body-into-ground probe clipDepth(world, view) is implemented twice, with slightly different sampling (41 samples vs 81), in two sim tests. tests/sim/helpers.ts is the shared home for such geometry probes (propOverlap, circleOverlap and others).",
+      "files": [
+        "tests/sim/ramp-pose.test.ts",
+        "tests/sim/ramp-lip-roll.test.ts",
+        "tests/sim/helpers.ts"
+      ]
+    },
+    {
+      "id": "C037",
+      "claim": "hay-loop-bales.test.ts writes its own oriented-box corner function and SAT overlap test. tests/sim/helpers.ts already exports both as boxCorners and polygonOverlap, which the other prop-overlap tests use.",
+      "files": [
+        "tests/content/hay-loop-bales.test.ts",
+        "tests/sim/helpers.ts"
+      ]
+    },
+    {
+      "id": "C038",
+      "claim": "The three B07 best-lap tests copy their helpers. The m:ss.cc formatter `fmt` appears three times, `visibleNewBest` twice, and new-best-chip's `twinRace` repeats the loop of the shared twinPlayerInputs. All three also keep the stale `playerLivery` render mock. None of these files is among C019's six.",
+      "files": [
+        "tests/ui/new-best-chip.test.ts",
+        "tests/game/best-lap-persistence.test.ts",
+        "tests/game/best-lap-storage-blocked.test.ts",
+        "tests/game/helpers.ts"
+      ]
+    },
+    {
+      "id": "C039",
+      "claim": "Three keycap-legend tests each write their own matchMedia stub. Two of them are the same media-query evaluator, one with the device fixed and one taking it as a parameter. No shared stub exists in tests/ui/helpers.ts, so the next desktop or reduced-motion UI test (B08/B09 are in flight) will copy it a fourth time.",
+      "files": [
+        "tests/ui/keycap-legend.test.ts",
+        "tests/ui/keycap-legend-keys.test.ts",
+        "tests/ui/keycap-legend-slide-state.test.ts"
+      ]
+    },
+    {
+      "id": "C060",
+      "claim": "The happy-dom 'swap in a whole blocked Storage' trick was written twice in the same B11 PR. pine-ridge-next.test.ts builds its own version inline, though pine-ridge-helpers.ts exports blockStorage(writes) for exactly this.",
+      "files": [
+        "tests/content/pine-ridge-next.test.ts",
+        "tests/game/pine-ridge-helpers.ts"
+      ]
+    }
+  ],
+  "chosen": [
+    {
+      "id": "C023",
+      "category": "consistency",
+      "files": [
+        "src/sim/index.ts",
+        "src/render/props.ts",
+        "src/render/scene.ts",
+        "src/render/track.ts",
+        "src/ui/race-ui.ts",
+        "src/ui/format.ts",
+        "src/ui/results-screen.ts",
+        "src/input/index.ts"
+      ],
+      "claim": "CLAUDE.md and the sim barrel both say other layers import the sim only through src/sim/index.ts, but 8 imports in render, UI and input go straight to sim/types.ts or sim/track.ts. render/props.ts imports three constants that the barrel doesn't export at all, so the next feature night will copy the deep-import pattern.",
+      "why": "Real. Nine deep imports remain: countdown.ts:5, results-screen.ts:7, race-ui.ts:5, format.ts:2, input/index.ts:4, render/scene.ts:17, render/track.ts:5, and props.ts:9-10, where HAY_BALE_LENGTH/HAY_BALE_WIDTH/TYRE_STACK_RADIUS aren't in the barrel. Add the three constants to index.ts:5 and point all nine lines at sim/index.ts; props.ts merges two lines into one. Keep input/index.ts as `import type` (source-rules test). No test mocks or text-checks these imports, and no open PR touches them. It enforces the documented seam."
+    },
+    {
+      "id": "C045",
+      "category": "dead-code",
+      "files": [
+        "src/render/geometry.ts",
+        "src/render/outline.ts",
+        "src/render/car.ts",
+        "src/render/camera.ts",
+        "src/render/materials/index.ts",
+        "src/render/props.ts"
+      ],
+      "claim": "Once C024 trimmed the barrel, seven render exports are only used inside their own files. Nothing in src/, tests/, harness/ or guardrails/ imports them: `Paint` and `ProfilePoint` (geometry.ts), `RenderRole` (outline.ts), `buildMarkerGeometry` (car.ts), `frameWidthFor` (camera.ts), `LIGHT_DIRECTION` and `TOON_STEPS` (materials/index.ts). props.ts writes out the `ProfilePoint` shape by hand rather than using it.",
+      "why": "Verified: Paint, ProfilePoint, RenderRole, buildMarkerGeometry, frameWidthFor, LIGHT_DIRECTION and TOON_STEPS appear only in their own files anywhere in the repo, and none is a gate name. Only drop the `export` keywords and leave props.ts:48 alone, so no lines or emitted geometry change. Narrows the render surface."
+    },
+    {
+      "id": "C054",
+      "category": "dead-code",
+      "files": [
+        "src/ui/stages/stage.ts"
+      ],
+      "claim": "`carOnTrack` in the stage fixtures is exported, but only stage.ts itself uses it. No stage, test or harness file imports it.",
+      "why": "carOnTrack (stage.ts:76) is used only at stage.ts:128. stage.ts is the fixture module, not a *.stage.ts screen stage, and it never ships. Dropping `export` changes no DOM."
+    },
+    {
+      "id": "C058",
+      "category": "dead-code",
+      "files": [
+        "src/content/tracks.ts"
+      ],
+      "claim": "`finishedKey` is exported, but nothing outside tracks.ts imports it. Its only callers are `hasFinished` and `saveFinished` in the same file. Tests that need the key write the literal 'racer.finished.hay-loop' instead.",
+      "why": "finishedKey (content/tracks.ts:34) is used only at :44 and :53, and tests use the literal key. Dropping `export` leaves storage keys and the lock rule unchanged."
+    },
+    {
+      "id": "C057",
+      "category": "dead-code",
+      "files": [
+        "src/ui/screens.css"
+      ],
+      "claim": "The `gap: var(--space-s5)` on `.ui-results` in screens.css never applies. results.css always loads after screens.css and sets `.ui-results { gap: var(--space-s4) }` with the same specificity. Anyone who edits the screens.css value to change the results screen's spacing will see nothing happen.",
+      "why": "Verified: .ui-results gap s5 at screens.css:12 is overridden by results.css:5 (gap s4, same single-class specificity). results-screen.ts imports screens.css before results.css, and nothing else imports results.css, so results.css always comes later. Deleting the dead line leaves computed styles identical."
+    },
+    {
+      "id": "C061",
+      "category": "performance",
+      "files": [
+        "src/game.ts"
+      ],
+      "claim": "Game.play() (the window.__racer step/play path that gates use) builds a full raceView(world) on every tick, only so that countdownFraming can read raceTick. tick() has just cleared r.view, so the draw() that follows builds the same view again. Each call allocates the distances array, the positions sort and one RacerView per car, each with lapTicks.slice().",
+      "why": "In play() (game.ts:344), write `countdownFraming((r.view ??= raceView(r.world)))` so draw(r, 1, 0) after the loop reuses the last tick's view instead of building it again. tick() still clears r.view, so each tick sees a fresh view. raceView is pure on the world, and setPaused doesn't touch the world. Saves a RaceView build per step/play call, with zero net lines."
+    },
+    {
+      "id": "C043",
+      "category": "performance",
+      "files": [
+        "src/game.ts",
+        "src/sim/world.ts"
+      ],
+      "claim": "tick() replaces r.curr with a new array from carViews(r.world) on every sim tick: one `map` array plus one new CarView per car. Nothing keeps those views beyond the next tick. draw() copies them into r.drawn, ui.sync reads x/z only, and state() deep-copies. A two-buffer swap would remove all of these per-tick allocations.",
+      "why": "Per-tick win (perf.json: carView about 780 B/frame plus the map array). Add an in-place writer in src/sim (e.g. carViewsInto(world, out), exported via index.ts:4). It must compute carView's exact expressions in the same order, with visualPose once per car. Keep carView/carViews unchanged. In startRace, make prev and curr distinct arrays. In tick(), swap them, then refill curr. Readers only copy: interpolate, ui.sync (x/z), scene and dust loops, state() deep copy. Render mocks keep nothing."
+    }
+  ],
+  "rejected": [
+    {
+      "id": "C026",
+      "reason": "The race-ui line is already fixed in CLAUDE.md. What's left rewrites the owner's stated conventions (which folders register content, and the planned cars/features layout). That is the owner's call."
+    },
+    {
+      "id": "C031",
+      "reason": "Real (raw 844/390 in render). But reading the token adds imports and constants in three render files, so src/ grows for a non-performance item. Pair it with a render feature night."
+    },
+    {
+      "id": "C041",
+      "reason": "Duplicate of C031 (same literals, same files). Rejected for the same net-growth reason."
+    },
+    {
+      "id": "C055",
+      "reason": "Needs an edit to src/ui/stages/start.stage.ts, and screen stages are append-only tonight."
+    },
+    {
+      "id": "C004",
+      "reason": "Adds a helper and an import to src/sim to replace five one-line expressions on hot sim paths. src/ grows for no performance gain."
+    },
+    {
+      "id": "C008",
+      "reason": "The local helper adds about as many lines as it removes at two call sites. Cosmetic churn."
+    },
+    {
+      "id": "C009",
+      "reason": "Types-only alias move with net growth: one export plus three imports to delete two aliases. It would also clash with C023's import edits in props/scene/track."
+    },
+    {
+      "id": "C010",
+      "reason": "Types-only spelling change with zero net lines. Cosmetic churn."
+    },
+    {
+      "id": "C015",
+      "reason": "Couples the results stripe rules into screens.css to save about four lines. Low value. Leave it for a night that works on the stripes."
+    },
+    {
+      "id": "C025",
+      "reason": "Without C055 (blocked by the stage edit) it leaves the bare 8 in start.stage.ts, and the helper is net about zero lines. Do C025 and C055 together when stages may change."
+    },
+    {
+      "id": "C033",
+      "reason": "Moving msToTicks needs a new import in countdown.ts: net about zero lines for two copies of a one-line expression. Low value."
+    },
+    {
+      "id": "C029",
+      "reason": "The barrel is the documented sole entry for other layers. Trimming the RNG and replay API would push future features into deep imports, against C023. It would also edit the same barrel lines as C023 and C043 tonight."
+    },
+    {
+      "id": "C044",
+      "reason": "Claim partly wrong: BOOST_TOP_SPEED and BOOST_TICKS are imported by src/sim/bot.ts:18-19. Only PICKUP_RADIUS and PICKUP_RESPAWN_TICKS are unimported. Refile it with the correct two names."
+    },
+    {
+      "id": "C056",
+      "reason": "Real allocation, but trackPosition reads `prev` as the segment hint while writing the result into it, and nearestGlobal needs a scratch. Aliasing on the hottest sim path is too risky to stack on C043 unattended. Give it its own night."
+    },
+    {
+      "id": "C046",
+      "reason": "Types-only: an interface for one inline type used twice. Net about zero lines, cosmetic."
+    },
+    {
+      "id": "C062",
+      "reason": "Speeds up stage fixtures, which never ship, not a player frame. It adds module-level cached state shared by every stage, for no player-facing win."
+    }
+  ],
+  "auditNotes": [],
+  "refactor": [
+    {
+      "id": "C023",
+      "status": "done",
+      "summary": "Added HAY_BALE_LENGTH, HAY_BALE_WIDTH and TYRE_STACK_RADIUS to the ./track.ts re-export in src/sim/index.ts. Pointed all nine deep sim imports at '../sim/index.ts': render/props.ts (its two lines merged into one), render/scene.ts, render/track.ts, ui/race-ui.ts, ui/format.ts, ui/countdown.ts, ui/results-screen.ts and input/index.ts. input/index.ts is still `import type`. The imported names are unchanged."
+    },
+    {
+      "id": "C045",
+      "status": "done",
+      "summary": "Removed `export` from Paint and ProfilePoint (geometry.ts), RenderRole (outline.ts), buildMarkerGeometry (car.ts), frameWidthFor (camera.ts), and LIGHT_DIRECTION and TOON_STEPS (materials/index.ts). As the audit asked, I left props.ts:48 alone. No other file referenced these names, and the scene hash is unchanged."
+    },
+    {
+      "id": "C054",
+      "status": "done",
+      "summary": "Removed `export` from carOnTrack in src/ui/stages/stage.ts, which is the fixture module, not a *.stage.ts stage. Stage DOM is unchanged under the P1 probe."
+    },
+    {
+      "id": "C058",
+      "status": "done",
+      "summary": "Removed `export` from finishedKey in src/content/tracks.ts. The storage keys and the unlock rule stay the same."
+    },
+    {
+      "id": "C057",
+      "status": "done",
+      "summary": "Deleted the dead `gap: var(--space-s5);` from .ui-results in src/ui/screens.css. results.css, which loads later, already set gap s4. The P1 probe output, computed styles included, is identical before and after."
+    },
+    {
+      "id": "C061",
+      "status": "done",
+      "summary": "In Game.play() the loop now calls `countdownFraming((r.view ??= raceView(r.world)))`, so draw(r, 1, 0) reuses the last tick's view instead of building it again. tick() still clears r.view on every tick."
+    },
+    {
+      "id": "C043",
+      "status": "done",
+      "summary": "Added carViewInto(car, track, out) to src/sim/car.ts: carView's values, in the same order, with one visualPose call, written into `out`. Also touches car.ts beyond the spec's file list, because world.ts can't reach visualPose and the pose scratch. Added carViewsInto(world, out) to src/sim/world.ts and exported it from src/sim/index.ts. carView and carViews are unchanged. In game.ts, startRace makes curr a copy of prev, so the arrays are separate, and tick() swaps them and refills curr in place. New test tests/sim/car-views-into.test.ts: over 900 six-bot Dust Bowl ticks the swapped buffers keep their objects and equal carViews. The perf probe no longer shows carView allocations, and its other counts match main."
+    }
+  ]
+}

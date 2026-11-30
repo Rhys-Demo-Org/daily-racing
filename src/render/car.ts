@@ -166,7 +166,7 @@ function prism(b: MeshBuilder, scale: number, z0: number, z1: number, paint: Pal
  * larger ink plate behind it. A hull alone draws a thin line on such sharp corners; the plate gives
  * the ▼ the same chunky ink border as everything else.
  */
-export function buildMarkerGeometry(): ReturnType<MeshBuilder['build']> {
+function buildMarkerGeometry(): ReturnType<MeshBuilder['build']> {
   const b = new MeshBuilder();
   prism(b, 1, -0.2, 0.2, tokens.role.player);
   prism(b, 1.32, -0.32, -0.22, tokens.role.outline);

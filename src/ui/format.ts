@@ -1,5 +1,5 @@
 // Text formatting for HUD and menus (UI_RULES §4: times are m:ss.cc, position is "2/6").
-import { TICK_HZ } from '../sim/types.ts';
+import { TICK_HZ } from '../sim/index.ts';
 
 /** Sim ticks to ms. */
 export const ticksToMs = (ticks: number): number => (ticks * 1000) / TICK_HZ;

@@ -9,7 +9,6 @@
 /* Full-screen menus (results) on a solid navy ground. The start screen (S6) is in title.css. */
 .ui-results {
   flex-direction: column;
-  gap: var(--space-s5);
   padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
   background: var(--color-navy);
   color: var(--color-cream);

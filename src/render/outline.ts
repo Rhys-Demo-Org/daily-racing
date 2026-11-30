@@ -18,7 +18,7 @@ import { LAYER } from './track.ts';
 /** Faces meeting at more than this angle (degrees) get a crease line. */
 const CREASE_ANGLE_DEG = 25;
 
-export type RenderRole = 'toon' | 'flat' | 'ground' | 'hull' | 'crease';
+type RenderRole = 'toon' | 'flat' | 'ground' | 'hull' | 'crease';
 
 interface OutlineGeometries {
   hull: BufferGeometry;

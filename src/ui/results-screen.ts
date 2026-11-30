@@ -4,7 +4,7 @@
 import './components.css';
 import './screens.css';
 import './results.css';
-import type { RacerView } from '../sim/types.ts';
+import type { RacerView } from '../sim/index.ts';
 import { button, h, overlay, stripes, type Overlay } from './dom.ts';
 import { formatGap, formatOptionalTime, formatTime, NO_TIME, ordinal, ticksToMs } from './format.ts';
 import { icon } from './icons.ts';

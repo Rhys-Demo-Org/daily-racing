@@ -2,7 +2,7 @@
 // desktop keycap legend, results and pause screens), driven once per frame from sim views. One HudState is kept and updated in place, so a
 // frame where nothing changed allocates nothing here and the HUD touches no DOM.
 import { tokens, type PaletteName } from '@tokens';
-import { TICK_HZ, type CarView, type RaceView } from '../sim/types.ts';
+import { TICK_HZ, type CarView, type RaceView } from '../sim/index.ts';
 import { localBestLaps, type BestLapStore } from './best-laps.ts';
 import { createCountdown, type CountdownStep } from './countdown.ts';
 import { ticksToMs } from './format.ts';

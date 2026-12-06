@@ -1,0 +1,679 @@
+{
+  "scene": {
+    "tracks": [
+      {
+        "id": "bends",
+        "objects": 91,
+        "meshes": 59,
+        "lines": 24,
+        "draws": 82,
+        "triangles": 43444,
+        "vertices": 155476,
+        "heaviest": [
+          {
+            "path": "race/props[0]/prop-cell[5]",
+            "triangles": 3258,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[5]/hull[0]",
+            "triangles": 3258,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[12]",
+            "triangles": 1832,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[12]/hull[0]",
+            "triangles": 1832,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[7]",
+            "triangles": 1486,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[7]/hull[0]",
+            "triangles": 1486,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[3]",
+            "triangles": 1230,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[1]",
+            "triangles": 1196,
+            "draws": 1
+          }
+        ]
+      },
+      {
+        "id": "dust-bowl",
+        "objects": 131,
+        "meshes": 88,
+        "lines": 35,
+        "draws": 122,
+        "triangles": 58674,
+        "vertices": 212376,
+        "heaviest": [
+          {
+            "path": "race/props[0]/prop-cell[12]",
+            "triangles": 4310,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[12]/hull[0]",
+            "triangles": 4310,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[6]",
+            "triangles": 4264,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[6]/hull[0]",
+            "triangles": 4264,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[11]",
+            "triangles": 4116,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[11]/hull[0]",
+            "triangles": 4116,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[5]",
+            "triangles": 4070,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[5]/hull[0]",
+            "triangles": 4070,
+            "draws": 1
+          }
+        ]
+      },
+      {
+        "id": "hay-loop",
+        "objects": 188,
+        "meshes": 128,
+        "lines": 52,
+        "draws": 179,
+        "triangles": 73648,
+        "vertices": 258494,
+        "heaviest": [
+          {
+            "path": "race/props[0]/prop-cell[19]",
+            "triangles": 1992,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[19]/hull[0]",
+            "triangles": 1992,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[0]",
+            "triangles": 1980,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[0]/hull[0]",
+            "triangles": 1980,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[4]",
+            "triangles": 1980,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[4]/hull[0]",
+            "triangles": 1980,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[1]",
+            "triangles": 1968,
+            "draws": 1
+          },
+          {
+            "path": "race/props[0]/prop-cell[1]/hull[0]",
+            "triangles": 1968,
+            "draws": 1
+          }
+        ]
+      },
+      {
+        "id": "pine-ridge",
+        "objects": 162,
+        "meshes": 108,
+        "lines": 46,
+        "draws": 153,
+        "triangles": 25364,
+        "vertices": 89084,
+        "heaviest": [
+          {
+            "path": "race/track[0]/track-chunk[0]",
+            "triangles": 1094,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[8]",
+            "triangles": 1042,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[4]",
+            "triangles": 1032,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[3]",
+            "triangles": 1020,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[2]",
+            "triangles": 1012,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[7]",
+            "triangles": 1010,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[6]",
+            "triangles": 1002,
+            "draws": 1
+          },
+          {
+            "path": "race/track[0]/track-chunk[1]",
+            "triangles": 978,
+            "draws": 1
+          }
+        ]
+      }
+    ],
+    "cars": [
+      {
+        "livery": "rally-red/cream#1 (player)",
+        "objects": 9,
+        "meshes": 6,
+        "lines": 2,
+        "draws": 8,
+        "triangles": 592,
+        "vertices": 2196
+      },
+      {
+        "livery": "mustard/teal#10",
+        "objects": 7,
+        "meshes": 4,
+        "lines": 2,
+        "draws": 6,
+        "triangles": 632,
+        "vertices": 2316
+      },
+      {
+        "livery": "teal/cream#11",
+        "objects": 7,
+        "meshes": 4,
+        "lines": 2,
+        "draws": 6,
+        "triangles": 584,
+        "vertices": 2172
+      },
+      {
+        "livery": "cream/navy#12",
+        "objects": 7,
+        "meshes": 4,
+        "lines": 2,
+        "draws": 6,
+        "triangles": 620,
+        "vertices": 2280
+      },
+      {
+        "livery": "navy/grass#13",
+        "objects": 7,
+        "meshes": 4,
+        "lines": 2,
+        "draws": 6,
+        "triangles": 620,
+        "vertices": 2280
+      },
+      {
+        "livery": "grass/mustard#14",
+        "objects": 7,
+        "meshes": 4,
+        "lines": 2,
+        "draws": 6,
+        "triangles": 608,
+        "vertices": 2244
+      }
+    ]
+  },
+  "page": {
+    "viewport": "844x390",
+    "races": [
+      {
+        "track": "bends",
+        "frames": 240,
+        "drawCallsPerFrame": 50.42,
+        "trianglesPerFrame": 19480.39,
+        "lineSegmentsPerFrame": 5378.31,
+        "domMutationsPerTick": 9.31,
+        "domMutationsByType": {
+          "characterData": 245,
+          "attributes": 1990
+        },
+        "domMutationTargets": [
+          {
+            "target": "circle",
+            "perTick": 8.16
+          },
+          {
+            "target": "span.ui-value",
+            "perTick": 1
+          },
+          {
+            "target": "span.ui-hud-pos__n",
+            "perTick": 0.09
+          },
+          {
+            "target": "div.ui-panel.ui-panel--navy.ui-hud-panel.ui-hud-pos",
+            "perTick": 0.07
+          }
+        ],
+        "domElements": 215,
+        "sampledAllocBytesPerFrame": 32826,
+        "topAllocationSites": [
+          {
+            "site": "applyInput (start-screen-xFeRimvQ.js:2000)",
+            "bytesPerFrame": 2208
+          },
+          {
+            "site": "gatherNearby (start-screen-xFeRimvQ.js:2053)",
+            "bytesPerFrame": 2149
+          },
+          {
+            "site": "painterSortStable (main-BTz1UDso.js:24514)",
+            "bytesPerFrame": 1819
+          },
+          {
+            "site": "groundAt (start-screen-xFeRimvQ.js:1723)",
+            "bytesPerFrame": 1670
+          },
+          {
+            "site": "collideCars (start-screen-xFeRimvQ.js:2131)",
+            "bytesPerFrame": 1636
+          },
+          {
+            "site": "collideProps (start-screen-xFeRimvQ.js:2107)",
+            "bytesPerFrame": 1564
+          },
+          {
+            "site": "closest (start-screen-xFeRimvQ.js:1624)",
+            "bytesPerFrame": 1347
+          },
+          {
+            "site": "restingTop (start-screen-xFeRimvQ.js:2153)",
+            "bytesPerFrame": 1210
+          },
+          {
+            "site": "sort ((native):0)",
+            "bytesPerFrame": 1023
+          },
+          {
+            "site": "contactCircle (start-screen-xFeRimvQ.js:2178)",
+            "bytesPerFrame": 931
+          },
+          {
+            "site": "(anonymous) (main-BTz1UDso.js:33019)",
+            "bytesPerFrame": 845
+          },
+          {
+            "site": "moveWithCollisions (start-screen-xFeRimvQ.js:2079)",
+            "bytesPerFrame": 834
+          },
+          {
+            "site": "contactBox (start-screen-xFeRimvQ.js:2219)",
+            "bytesPerFrame": 752
+          },
+          {
+            "site": "update (main-BTz1UDso.js:32712)",
+            "bytesPerFrame": 705
+          },
+          {
+            "site": "groundUnderBody (start-screen-xFeRimvQ.js:1919)",
+            "bytesPerFrame": 688
+          }
+        ]
+      },
+      {
+        "track": "dust-bowl",
+        "frames": 240,
+        "drawCallsPerFrame": 56.57,
+        "trianglesPerFrame": 17422.93,
+        "lineSegmentsPerFrame": 4284.39,
+        "domMutationsPerTick": 8.29,
+        "domMutationsByType": {
+          "characterData": 244,
+          "attributes": 1745
+        },
+        "domMutationTargets": [
+          {
+            "target": "circle",
+            "perTick": 7.19
+          },
+          {
+            "target": "span.ui-value",
+            "perTick": 1
+          },
+          {
+            "target": "span.ui-hud-pos__n",
+            "perTick": 0.06
+          },
+          {
+            "target": "div.ui-panel.ui-panel--navy.ui-hud-panel.ui-hud-pos",
+            "perTick": 0.04
+          }
+        ],
+        "domElements": 222,
+        "sampledAllocBytesPerFrame": 50577,
+        "topAllocationSites": [
+          {
+            "site": "gatherNearby (start-screen-xFeRimvQ.js:2053)",
+            "bytesPerFrame": 3779
+          },
+          {
+            "site": "closest (start-screen-xFeRimvQ.js:1624)",
+            "bytesPerFrame": 2819
+          },
+          {
+            "site": "applyInput (start-screen-xFeRimvQ.js:2000)",
+            "bytesPerFrame": 2702
+          },
+          {
+            "site": "groundAt (start-screen-xFeRimvQ.js:1723)",
+            "bytesPerFrame": 2654
+          },
+          {
+            "site": "update (main-BTz1UDso.js:32152)",
+            "bytesPerFrame": 2104
+          },
+          {
+            "site": "WebGLRenderer.renderBufferDirect (main-BTz1UDso.js:29795)",
+            "bytesPerFrame": 2026
+          },
+          {
+            "site": "painterSortStable (main-BTz1UDso.js:24514)",
+            "bytesPerFrame": 2010
+          },
+          {
+            "site": "groundUnderBody (start-screen-xFeRimvQ.js:1919)",
+            "bytesPerFrame": 1858
+          },
+          {
+            "site": "moveWithCollisions (start-screen-xFeRimvQ.js:2079)",
+            "bytesPerFrame": 1756
+          },
+          {
+            "site": "contactBox (start-screen-xFeRimvQ.js:2219)",
+            "bytesPerFrame": 1733
+          },
+          {
+            "site": "collideProps (start-screen-xFeRimvQ.js:2107)",
+            "bytesPerFrame": 1570
+          },
+          {
+            "site": "next ((native):0)",
+            "bytesPerFrame": 1496
+          },
+          {
+            "site": "restingTop (start-screen-xFeRimvQ.js:2153)",
+            "bytesPerFrame": 1484
+          },
+          {
+            "site": "updateVertical (start-screen-xFeRimvQ.js:2278)",
+            "bytesPerFrame": 1189
+          },
+          {
+            "site": "nearestGlobal (start-screen-xFeRimvQ.js:1653)",
+            "bytesPerFrame": 1102
+          }
+        ]
+      },
+      {
+        "track": "hay-loop",
+        "frames": 240,
+        "drawCallsPerFrame": 31.93,
+        "trianglesPerFrame": 10001.5,
+        "lineSegmentsPerFrame": 1937.16,
+        "domMutationsPerTick": 5.69,
+        "domMutationsByType": {
+          "characterData": 245,
+          "attributes": 1121
+        },
+        "domMutationTargets": [
+          {
+            "target": "circle",
+            "perTick": 4.54
+          },
+          {
+            "target": "span.ui-value",
+            "perTick": 1
+          },
+          {
+            "target": "span.ui-hud-pos__n",
+            "perTick": 0.09
+          },
+          {
+            "target": "div.ui-panel.ui-panel--navy.ui-hud-panel.ui-hud-pos",
+            "perTick": 0.07
+          }
+        ],
+        "domElements": 215,
+        "sampledAllocBytesPerFrame": 27498,
+        "topAllocationSites": [
+          {
+            "site": "update (main-BTz1UDso.js:32152)",
+            "bytesPerFrame": 1923
+          },
+          {
+            "site": "applyInput (start-screen-xFeRimvQ.js:2000)",
+            "bytesPerFrame": 1319
+          },
+          {
+            "site": "gatherNearby (start-screen-xFeRimvQ.js:2053)",
+            "bytesPerFrame": 1317
+          },
+          {
+            "site": "restingTop (start-screen-xFeRimvQ.js:2153)",
+            "bytesPerFrame": 1265
+          },
+          {
+            "site": "closest (start-screen-xFeRimvQ.js:1624)",
+            "bytesPerFrame": 1223
+          },
+          {
+            "site": "collideProps (start-screen-xFeRimvQ.js:2107)",
+            "bytesPerFrame": 1120
+          },
+          {
+            "site": "groundAt (start-screen-xFeRimvQ.js:1723)",
+            "bytesPerFrame": 938
+          },
+          {
+            "site": "painterSortStable (main-BTz1UDso.js:24514)",
+            "bytesPerFrame": 937
+          },
+          {
+            "site": "sort ((native):0)",
+            "bytesPerFrame": 875
+          },
+          {
+            "site": "contactBox (start-screen-xFeRimvQ.js:2219)",
+            "bytesPerFrame": 842
+          },
+          {
+            "site": "groundUnderBody (start-screen-xFeRimvQ.js:1919)",
+            "bytesPerFrame": 832
+          },
+          {
+            "site": "moveWithCollisions (start-screen-xFeRimvQ.js:2079)",
+            "bytesPerFrame": 807
+          },
+          {
+            "site": "(anonymous) (main-BTz1UDso.js:33019)",
+            "bytesPerFrame": 793
+          },
+          {
+            "site": "WebGLRenderer.renderBufferDirect (main-BTz1UDso.js:29795)",
+            "bytesPerFrame": 785
+          },
+          {
+            "site": "update (main-BTz1UDso.js:32712)",
+            "bytesPerFrame": 758
+          }
+        ]
+      },
+      {
+        "track": "pine-ridge",
+        "frames": 240,
+        "drawCallsPerFrame": 53.69,
+        "trianglesPerFrame": 8005.51,
+        "lineSegmentsPerFrame": 1964.63,
+        "domMutationsPerTick": 7.95,
+        "domMutationsByType": {
+          "characterData": 241,
+          "attributes": 1668
+        },
+        "domMutationTargets": [
+          {
+            "target": "circle",
+            "perTick": 6.92
+          },
+          {
+            "target": "span.ui-value",
+            "perTick": 1
+          },
+          {
+            "target": "span.ui-hud-pos__n",
+            "perTick": 0.02
+          },
+          {
+            "target": "div.ui-panel.ui-panel--navy.ui-hud-panel.ui-hud-pos",
+            "perTick": 0.02
+          }
+        ],
+        "domElements": 215,
+        "sampledAllocBytesPerFrame": 42512,
+        "topAllocationSites": [
+          {
+            "site": "closest (start-screen-xFeRimvQ.js:1624)",
+            "bytesPerFrame": 3424
+          },
+          {
+            "site": "update (main-BTz1UDso.js:32152)",
+            "bytesPerFrame": 2698
+          },
+          {
+            "site": "groundAt (start-screen-xFeRimvQ.js:1723)",
+            "bytesPerFrame": 2514
+          },
+          {
+            "site": "gatherNearby (start-screen-xFeRimvQ.js:2053)",
+            "bytesPerFrame": 2133
+          },
+          {
+            "site": "painterSortStable (main-BTz1UDso.js:24514)",
+            "bytesPerFrame": 1882
+          },
+          {
+            "site": "groundUnderBody (start-screen-xFeRimvQ.js:1919)",
+            "bytesPerFrame": 1878
+          },
+          {
+            "site": "applyInput (start-screen-xFeRimvQ.js:2000)",
+            "bytesPerFrame": 1731
+          },
+          {
+            "site": "nearestGlobal (start-screen-xFeRimvQ.js:1653)",
+            "bytesPerFrame": 1724
+          },
+          {
+            "site": "collideCars (start-screen-xFeRimvQ.js:2131)",
+            "bytesPerFrame": 1557
+          },
+          {
+            "site": "collideProps (start-screen-xFeRimvQ.js:2107)",
+            "bytesPerFrame": 1471
+          },
+          {
+            "site": "update (main-BTz1UDso.js:32712)",
+            "bytesPerFrame": 1444
+          },
+          {
+            "site": "WebGLRenderer.renderBufferDirect (main-BTz1UDso.js:29795)",
+            "bytesPerFrame": 1211
+          },
+          {
+            "site": "restingTop (start-screen-xFeRimvQ.js:2153)",
+            "bytesPerFrame": 1185
+          },
+          {
+            "site": "moveWithCollisions (start-screen-xFeRimvQ.js:2079)",
+            "bytesPerFrame": 1079
+          },
+          {
+            "site": "sort ((native):0)",
+            "bytesPerFrame": 989
+          }
+        ]
+      }
+    ],
+    "stageElements": {
+      "countdown--go": 145,
+      "countdown--three": 145,
+      "hud--first-lap": 148,
+      "hud--mid-race": 148,
+      "hud-motion--entry": 147,
+      "hud-motion--new-lap": 146,
+      "hud-motion--new-lap-done": 146,
+      "hud-motion--new-lap-late": 146,
+      "hud-motion--overtake": 146,
+      "hud-motion--overtake-done": 146,
+      "hud-motion--overtake-late": 146,
+      "hud-motion--overtake-twice": 146,
+      "hud-motion--resumed": 146,
+      "hud-motion--second-race": 146,
+      "hud-motion--steady": 146,
+      "hud-motion--steady-twice": 146,
+      "new-best--hud": 146,
+      "new-best--results": 166,
+      "pause--paused": 144,
+      "pickups--armed": 155,
+      "pickups--unarmed": 155,
+      "results--long-list": 190,
+      "results--podium": 178,
+      "results--win": 154,
+      "screen-change--chequer": 154,
+      "screen-change--stripes": 77,
+      "start--menu": 77,
+      "start--menu-selected": 77,
+      "start--menu-unlocked": 73,
+      "track-select--many-cards": 109
+    }
+  }
+}

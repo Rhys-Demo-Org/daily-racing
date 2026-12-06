@@ -1,0 +1,40 @@
+{
+  "reviewers": {
+    "R1": "ok",
+    "R2": "ok",
+    "R3": "ok",
+    "R4": "ok",
+    "R5": "ok"
+  },
+  "findings": [
+    {
+      "id": "R5-1",
+      "reviewer": "R5",
+      "severity": "major",
+      "file": "src/input/gamepad.ts",
+      "line": 52,
+      "claim": "The rewritten readGamepads loop now filters pads inline (`if (!p || !p.connected || p.mapping !== 'standard') continue;`). No test runs a list where a skipped slot (a null or a disconnected pad) comes before a connected standard pad, and no test uses a disconnected pad at all. So if this line were changed to `break` or `return IDLE`, or the `!p.connected` check were dropped, every test and gate would still pass, even though the cleanup must not change behaviour.",
+      "evidence": "Every pad list used in the tests: tests/input/gamepad.test.ts uses `[pad(...)]` (one standard pad) and `[null, pad({ mapping: '' ...}), null]` (line 134, expected idle). tests/game/gamepad-menu.test.ts:43 uses `[pad(), null, null, null]`, where the standard pad is first. tests/input/gamepad-blocked.test.ts makes getGamepads throw. A Grep for `connected:\\s*false` in tests/ finds nothing. Trace: change line 52's `continue` to `break`. `[null, nonstandard, null]` still gives IDLE, as the test expects. `[pad(), null…]` still reads the pad before it breaks. Every test passes. But in a browser `[null, standardPad]` (a pad reconnected into slot 1, which Chrome does) would then give IDLE where main gave the pad's input. Likewise, if `!p.connected` were deleted, a disconnected pad that still reports pressed buttons would drive the car, and no test would notice. G2/G3/P1/P2 never call readGamepads (the stages take no input, and the sim gets CarInput from the bots or replays).",
+      "suggestedFix": "Add a new file, tests/input/gamepad-slots.test.ts (happy-dom), that uses the same pad() fixture and the navigator.getGamepads mock as tests/input/gamepad.test.ts and goes through the public seam createInput().read(). Cover three cases: (1) `[null, pad({ buttons: { 7: 1 }, x: 1 })]` reads `{ steer: 1, throttle: true, brake: false }`. (2) `[{ ...pad({ buttons: { 7: 1 } }), connected: false }]` reads `{ steer: 0, throttle: false, brake: false }`. (3) Two standard pads `[pad({ x: 1 }), pad({ buttons: { 14: 1, 6: 1 } })]` read the summed and clamped steer 0 with brake true, which pins the cross-pad merge."
+    }
+  ],
+  "rulings": [
+    {
+      "id": "R5-1",
+      "status": "dropped",
+      "method": "none",
+      "testFile": null,
+      "trace": "I read src/input/gamepad.ts:45-61 and the diff. On main, connectedPads() kept pads where `p && p.connected && p.mapping === 'standard'`, returned IDLE when none were kept, and otherwise merged them. On this branch the loop skips the complement of that same predicate with `continue`, sets `any` for every pad it keeps, and returns IDLE when `any` is false. The merge is identical. For `[null, standardPad]` the null is skipped and the pad is read, the same as on main. A disconnected pad is skipped, the same as on main. A test written as suggested would pass on this branch.",
+      "reason": "This is a test-coverage gap for hypothetical future mutations, not a defect. The rewritten loop behaves exactly like main for null slots, disconnected pads and multi-pad merges, so no test can fail on this branch because of a real problem."
+    }
+  ],
+  "fixes": [],
+  "notes": [],
+  "checked": {
+    "R1": 6,
+    "R2": 16,
+    "R3": 8,
+    "R4": 7,
+    "R5": 8
+  }
+}

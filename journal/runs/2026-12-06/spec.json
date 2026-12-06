@@ -1,0 +1,33 @@
+{
+  "backlogId": null,
+  "title": "Merge duplicate desktop icon rule, fix ramp comments, trim dead exports",
+  "summary": "Tonight makes five small, behaviour-neutral fixes. It merges two identical desktop icon-size rules in title.css. It corrects the ramp-limit comments, which promise a landing guarantee that boosted cars (top speed 32) don't get. It drops `export` from three internal track.ts collider types and from the stage fixture's internal raceLayer. It also stops readGamepads building a throwaway filtered array on every poll. No numbers, sim maths, DOM, styles or geometry change: the CSS merge keeps each selector's specificity and no rule in between sets icon size, the type/export edits change no emitted runtime behaviour, and the gamepad loop visits pads in the same order with the same arithmetic.",
+  "acceptanceCriteria": [],
+  "closestExisting": [],
+  "items": [
+    "C068",
+    "C063",
+    "C064",
+    "C067",
+    "C069"
+  ],
+  "expectedFiles": [
+    "src/ui/title.css",
+    "src/sim/track.ts",
+    "src/sim/bot.ts",
+    "src/sim/car.ts",
+    "src/ui/stages/stage.ts",
+    "src/input/gamepad.ts"
+  ],
+  "supersedes": [],
+  "playtest": {
+    "whatYoullSee": "Nothing should look or feel different. Tonight merges two identical CSS rules, rewords comments, removes unused exports and stops the gamepad poll allocating an array it doesn't need. Menus, races, the HUD and controls should all behave exactly as before.",
+    "howToTest": [
+      "Open the title / track-select screen on the phone: cards, the locked card's padlock and the RACE button look as before.",
+      "On a desktop-size window, check the padlock icon on a locked card and the RACE button's icon are the same size as before.",
+      "Race a full lap on Dust Bowl with touch controls, grab a pickup and fire the boost: steering, boost and the ramp jump feel unchanged.",
+      "If you have a gamepad, connect it: the stick steers, the triggers drive and brake, and A presses RACE on the menu, as before.",
+      "Pause and resume a race, then finish one: the pause card and results screen look and behave as before."
+    ]
+  }
+}

@@ -1,0 +1,6 @@
+7	10	src/input/gamepad.ts
+1	1	src/sim/bot.ts
+1	1	src/sim/car.ts
+9	7	src/sim/track.ts
+1	1	src/ui/stages/stage.ts
+2	5	src/ui/title.css

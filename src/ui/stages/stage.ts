@@ -49,7 +49,7 @@ export function menuLayer(root: HTMLElement): HTMLElement {
 }
 
 /** The game's race layer inside `root`. */
-export function raceLayer(root: HTMLElement): HTMLElement {
+function raceLayer(root: HTMLElement): HTMLElement {
   const layer = document.createElement('div');
   layer.className = 'race-layer';
   root.append(layer);

@@ -287,7 +287,8 @@
   height: calc((var(--space-s6) + var(--space-s2)) * var(--desktop-scale));
   border-width: var(--desktop-outline);
 }
-.ui-start.is-desktop .ui-track-card__lock .ui-icon {
+.ui-start.is-desktop .ui-track-card__lock .ui-icon,
+.ui-start.is-desktop .ui-start__race .ui-icon {
   width: calc(var(--space-s5) * var(--desktop-scale));
   height: calc(var(--space-s5) * var(--desktop-scale));
 }
@@ -302,8 +303,4 @@
   padding: 0 calc(var(--space-s5) * var(--desktop-scale));
   border-width: var(--desktop-outline);
   font-size: var(--type-title-size-desktop);
-}
-.ui-start.is-desktop .ui-start__race .ui-icon {
-  width: calc(var(--space-s5) * var(--desktop-scale));
-  height: calc(var(--space-s5) * var(--desktop-scale));
 }

@@ -95,7 +95,7 @@ export function createBot(world: World, carIndex: number): Bot {
     target[i] = Math.min(pace * SURFACES.dirt.topSpeed, limit[i] as number);
   }
   // No passing on a ramp's approach, so the car leaves the lip on its own line, pointing down the
-  // track (validateTrack keeps every full-speed jump inside the run-out after the lip).
+  // track (validateTrack keeps every unboosted full-speed jump inside the run-out after the lip).
   const noPass = new Uint8Array(n);
   track.data.ramps.forEach((r) => {
     const lip = Math.floor(r.at * n);

@@ -81,7 +81,7 @@ export const CAR_TUNING = {
   /** Longest distance the car moves between collision checks, so it cannot tunnel. */
   maxSubstep: 0.2,
   /** Highest step a grounded car can climb in one tick; a taller ramp face (the lip seen from
-   * beyond, or a side) is a wall. Ramp slopes must rise less than this per tick at top speed (see
+   * beyond, or a side) is a wall. Ramp slopes must rise less than this per tick at top speed, boosted or not (see
    * MAX_RAMP_SLOPE). It is part of the recorded replay behaviour (G3 baselines), so it must not change;
    * a different step rule has to be opt-in per track, car or surface. */
   maxStepUp: 0.3,

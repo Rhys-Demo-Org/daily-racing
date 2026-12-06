@@ -23,19 +23,21 @@ export const HAY_BALE_WIDTH = 1.2;
 export const PROP_COLLIDER_TOP = 1.1;
 /**
  * Steepest ramp allowed (height / length). Grounded cars climb at most `maxStepUp` per tick, so a
- * slope must rise less than that at top speed (0.3 / (25 / 60) = 0.72), and render keeps ramp tops
- * at their base colour only up to sqrt(1 / TOP_FACE_MIN_Y² − 1) ≈ 0.329.
+ * slope must rise less than that at top speed (0.3 / (25 / 60) = 0.72; boosted 0.3 / (32 / 60) = 0.56),
+ * and render keeps ramp tops at their base colour only up to sqrt(1 / TOP_FACE_MIN_Y² − 1) ≈ 0.329.
  */
 export const MAX_RAMP_SLOPE = 0.32;
-/** Highest ramp allowed. At 2 high every full-speed jump (at most ~23.1 units) lands inside the
- * 25-unit run-out after the lip, so the bot needs no lip-speed planning. */
+/** Highest ramp allowed. At 2 high every unboosted full-speed jump (at most ~23.1 units) lands
+ * inside the 25-unit run-out after the lip, so the bot needs no lip-speed planning. A boosted car
+ * (BOOST_TOP_SPEED) can fly ~35 units off a maximal ramp, so keep pickups' boosts clear of ramp
+ * approaches. */
 export const MAX_RAMP_HEIGHT = 2;
 /** Every ramp needs this much track after its lip within RAMP_RUNOUT_DRIFT of the line a car
  * leaves the lip on, so a jump lands on the track rather than in a corner's run-off. */
 const RAMP_RUNOUT = 25;
 const RAMP_RUNOUT_DRIFT = 1.5;
 
-export interface CircleCollider {
+interface CircleCollider {
   shape: 'circle';
   x: number;
   z: number;
@@ -46,7 +48,7 @@ export interface CircleCollider {
 }
 
 /** Oriented box; halfLength runs along `heading`, halfWidth across it. */
-export interface BoxCollider {
+interface BoxCollider {
   shape: 'box';
   x: number;
   z: number;
@@ -60,7 +62,7 @@ export interface BoxCollider {
 export type Collider = CircleCollider | BoxCollider;
 
 /** Uniform grid over the colliders, so the broadphase only looks at props near a car. */
-export interface ColliderGrid {
+interface ColliderGrid {
   /** Cell side in units, the corner of cell (0, 0), and the size in cells. */
   cell: number;
   x0: number;

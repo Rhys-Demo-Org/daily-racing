@@ -1,0 +1,75 @@
+{
+  "branchSha": "a047ee3856df922087316a83d41516f67c0279ad",
+  "mainSha": "de0d06241693be2c14f169d87811dbd35fc8252e",
+  "startedAt": "2026-12-06T02:06:44Z",
+  "durationMs": 66087,
+  "pass": false,
+  "maintenance": true,
+  "gates": [
+    {
+      "id": "G1",
+      "name": "Build, types & unit tests",
+      "pass": false,
+      "durationMs": 65519,
+      "summary": "2 problem(s); 875/876 tests passed",
+      "details": "unit tests failed (exit 1):\nJSON report written to /tmp/g1-6uj1vZ/vitest.json\n\ntest failed: tests/content/dust-bowl-tight.test.ts › Dust Bowl, tighter 4-car bot races finish on seeds 1-20, never stuck\nError: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".\n    at task (file:///w/node_modules/.pnpm/vitest@5.0.5_@types+node@24.19.2_happy-dom@21.0.4_vite@8.3.5_@types+node@24.19.2_terser@5.51.2_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2700:43)\n    at Object.<anonymous> (file:///w/node_modules/.pnpm/vitest@5.0.5_@types+node@24.19.2_happy-dom@21.0.4_vite@8.3.5_@types+node@24.19.2_terser@5.51.2_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2717:16)\n    at Object.<anonymous> (file:///w/node_modules/.pnpm/vitest@5.0.5_@types+node@24.19.2_happy-dom@21.0.4_vite@8.3.5_@types+node@24.19.2_terser@5.51.2_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2486:28)\n    at chain (file:///w/node_modules/.pnpm/vitest@5.0.5_@types+node@24.19.2_happy-dom@21.0.4_vite@8.3.5_@types+node@24.19.2_terser@5.51.2_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:1870:14)\n    at /w/tests/content/dust-bowl-tight.test.ts:89:5\n    at file:///w/node_modules/.pnpm/vitest@5.0.5_@types+node@24.19.2_happy-dom@21.0.4_vite@8.3.5_@types+node@24.19.2_terser@5.51.2_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2781:52\n    at runWithSuite (file:///w/node_modules/.pnpm/vitest@5.0.5_@types+node@24.19.2_happy-dom@21.0.4_vite@8.3.5_@types+node@24.19.2_terser@5.51.2_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:3267:8)\n    at Object.collect (file:///w/node_modules/.pnpm/vitest@5.0.5_@types+node@24.19.2_happy-dom@21.0.4_vite@8.3.5_@types+node@24.19.2_terser@5.51.2_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2781:22)\n    at Object.collect (file:///w/node_modules/.pnpm/vitest@5.0.5_@types+node@24.19.2_happy-dom@21.0.4_vite@8.3.5_@types+node@24.19.2_terser@5.51.2_/node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2786:51)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+    },
+    {
+      "id": "G2",
+      "name": "Bot laps",
+      "pass": true,
+      "durationMs": 2389,
+      "summary": "bends 15.48 s (+0.0%), dust-bowl 17.30 s (+0.0%), hay-loop 53.61 s (+0.0%), pine-ridge 28.18 s (+0.0%); worst step 0.515",
+      "details": ""
+    },
+    {
+      "id": "G3",
+      "name": "Physics replays",
+      "pass": true,
+      "durationMs": 1452,
+      "summary": "5 replays reproduce main's end states (exact)",
+      "details": ""
+    },
+    {
+      "id": "G8",
+      "name": "Protected files",
+      "pass": true,
+      "durationMs": 843,
+      "summary": "only allowed paths changed; manifest and tokens match",
+      "details": ""
+    },
+    {
+      "id": "P1",
+      "name": "Screens unchanged (DOM + styles)",
+      "pass": true,
+      "durationMs": 33619,
+      "summary": "60 stage snapshot(s) (DOM + computed styles) identical to main",
+      "details": ""
+    },
+    {
+      "id": "P2",
+      "name": "Scene geometry unchanged",
+      "pass": true,
+      "durationMs": 3124,
+      "summary": "geometry identical to main: 4 track scene(s) and 6 car(s), 616 objects",
+      "details": ""
+    },
+    {
+      "id": "M1",
+      "name": "Maintenance limits",
+      "pass": true,
+      "durationMs": 0,
+      "summary": "6 files, 46 lines, net src -4 (limits 40 / 1500 / ≤ 150)",
+      "details": "",
+      "limits": {
+        "pass": true,
+        "files": 6,
+        "lines": 46,
+        "srcAdded": 21,
+        "srcDeleted": 25,
+        "netSrc": -4,
+        "problems": []
+      }
+    }
+  ]
+}

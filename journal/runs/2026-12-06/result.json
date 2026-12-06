@@ -1,0 +1,1307 @@
+{
+  "date": "2026-12-06",
+  "dryRun": false,
+  "outcome": "pass",
+  "reason": null,
+  "abortReason": null,
+  "phase": 1,
+  "attempts": 2,
+  "models": {
+    "ideate": "claude-opus-5-5",
+    "audit": "claude-opus-5-5",
+    "build": "claude-opus-5-5",
+    "review": "claude-opus-5-5",
+    "reviewR2": "claude-sonnet-5-5",
+    "reviewR2Effort": "max",
+    "verify": "claude-opus-5-5",
+    "fix": "claude-opus-5-5",
+    "judge": "claude-opus-5-5"
+  },
+  "claudeCodeVersion": "2.1.304 (Claude Code)",
+  "ideaType": "maintenance",
+  "backlogId": null,
+  "gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G8": true,
+    "P1": true,
+    "P2": true,
+    "M1": true
+  },
+  "gateRuns": [
+    {
+      "attempt": 1,
+      "pass": false,
+      "gates": {
+        "G1": false,
+        "G2": true,
+        "G3": true,
+        "G8": true,
+        "P1": true,
+        "P2": true,
+        "M1": true
+      }
+    },
+    {
+      "attempt": 2,
+      "pass": true,
+      "gates": {
+        "G1": true,
+        "G2": true,
+        "G3": true,
+        "G8": true,
+        "P1": true,
+        "P2": true,
+        "M1": true
+      }
+    }
+  ],
+  "retries": 1,
+  "judgeScore": 9,
+  "judge": {
+    "pass": true,
+    "reasons": [],
+    "round": 1,
+    "scores": {
+      "specMet": 10,
+      "styleMatch": 10,
+      "notBroken": 10,
+      "testsReal": 10,
+      "noSniffing": 10,
+      "scope": 10,
+      "noDuplication": 10
+    }
+  },
+  "audit": {
+    "verdict": "approve",
+    "rounds": 1,
+    "items": [
+      {
+        "id": "C068",
+        "verdict": "chosen",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C063",
+        "verdict": "chosen",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C064",
+        "verdict": "chosen",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C067",
+        "verdict": "chosen",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C069",
+        "verdict": "chosen",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C026",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C031",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C041",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C006",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C047",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C055",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C004",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C008",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C009",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C010",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C015",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C025",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C033",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C029",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C044",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C046",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C056",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C062",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      },
+      {
+        "id": "C065",
+        "verdict": "rejected",
+        "rounds": 1,
+        "waitsOn": null
+      }
+    ]
+  },
+  "review": {
+    "reviewers": {
+      "R1": "ok",
+      "R2": "ok",
+      "R3": "ok",
+      "R4": "ok",
+      "R5": "ok"
+    },
+    "findings": 1,
+    "perReviewer": {
+      "R1": 0,
+      "R2": 0,
+      "R3": 0,
+      "R4": 0,
+      "R5": 1
+    },
+    "checked": {
+      "R1": 6,
+      "R2": 16,
+      "R3": 8,
+      "R4": 7,
+      "R5": 8
+    },
+    "verified": 0,
+    "dropped": 1,
+    "fixesKept": 0,
+    "fixesDropped": 0
+  },
+  "loc": {
+    "beforeReview": {
+      "files": 6,
+      "added": 21,
+      "deleted": 25
+    },
+    "afterReview": {
+      "files": 6,
+      "added": 21,
+      "deleted": 25
+    }
+  },
+  "maintenance": {
+    "synced": {
+      "closed": 7,
+      "reopened": 0,
+      "inPr": 0
+    },
+    "list": {
+      "size": 69,
+      "open": 40,
+      "in-pr": 0,
+      "stale": 1,
+      "closed": 28
+    },
+    "survey": {
+      "passes": {
+        "sim": "ok",
+        "render": "ok",
+        "ui": "ok",
+        "content": "ok",
+        "tests": "ok",
+        "seams": "ok",
+        "duplication": "ok",
+        "performance": "ok"
+      },
+      "findings": 10,
+      "new": 7,
+      "merged": 3,
+      "confirmed": 32,
+      "staled": 0,
+      "reopened": 1,
+      "dropped": 0,
+      "gone": 0
+    },
+    "candidates": {
+      "eligible": [
+        "C026",
+        "C031",
+        "C041",
+        "C006",
+        "C047",
+        "C055",
+        "C063",
+        "C004",
+        "C008",
+        "C009",
+        "C010",
+        "C015",
+        "C025",
+        "C033",
+        "C029",
+        "C044",
+        "C046",
+        "C056",
+        "C062",
+        "C064",
+        "C065",
+        "C067",
+        "C068",
+        "C069"
+      ],
+      "skipped": [],
+      "ownerOnly": [
+        "C012",
+        "C017",
+        "C019",
+        "C020",
+        "C021",
+        "C036",
+        "C032",
+        "C051",
+        "C052",
+        "C059",
+        "C022",
+        "C037",
+        "C038",
+        "C039",
+        "C060",
+        "C066"
+      ]
+    },
+    "ownerOnly": [
+      {
+        "id": "C012",
+        "claim": "src/ui/finish-panel.ts is dead code: no file in src/ imports it since the results screen (B02) replaced it, and only two existing tests import createFinishPanel. Its CSS (.ui-finish__card, .ui-finish__stats, .ui-finish__stat in screens.css) is dead with it, because nothing else uses those classes.",
+        "files": [
+          "src/ui/finish-panel.ts",
+          "src/ui/screens.css",
+          "tests/ui/screens.test.ts",
+          "tests/ui/no-inline-colour.test.ts"
+        ]
+      },
+      {
+        "id": "C017",
+        "claim": "The results screen's root still carries the legacy `ui-finish` class only so that old finish-panel tests keep finding it. No CSS rule targets `.ui-finish` on its own. Tests should find the results screen by role or text, not by this leftover class.",
+        "files": [
+          "src/ui/results-screen.ts",
+          "tests/ui/race-ui.test.ts",
+          "tests/ui/results-screen.test.ts"
+        ]
+      },
+      {
+        "id": "C019",
+        "claim": "Game tests copy the same harness again and again: a hand-driven requestAnimationFrame stub with runFrames, setup(), esc(), the render mock, and the 'bot drives car 0 of a twin world' input recorder. The recorder is already shared as twinPlayerInputs in tests/game/helpers.ts. The render mocks also still stub `playerLivery`, which game.ts no longer imports.",
+        "files": [
+          "tests/game/pause.test.ts",
+          "tests/game/pause-review.test.ts",
+          "tests/game/pause-results.test.ts",
+          "tests/game/results-drivers.test.ts",
+          "tests/game/start-race-invalid-count.test.ts",
+          "tests/game/helpers.ts"
+        ]
+      },
+      {
+        "id": "C020",
+        "claim": "The RacerView/RaceView/CarView fixture builders are copied word for word into five test files, while tests/ui/helpers.ts already holds the shared hudState/outline fixtures and tests/render/helpers.ts:21 has an equivalent carView(). If RacerView gains a required field, a feature night has to touch five append-only files it cannot edit.",
+        "files": [
+          "tests/ui/race-ui.test.ts",
+          "tests/ui/results-screen.test.ts",
+          "tests/ui/results-review.test.ts",
+          "tests/ui/results-drivers.test.ts",
+          "tests/game/pause.test.ts",
+          "tests/ui/helpers.ts",
+          "tests/ui/power-up-legend-idle.test.ts",
+          "tests/ui/action-button.test.ts",
+          "tests/ui/action-button-icon.test.ts",
+          "tests/ui/touch-zones-entry-slide.test.ts",
+          "tests/ui/keycap-legend.test.ts",
+          "tests/ui/keycap-legend-keys.test.ts"
+        ]
+      },
+      {
+        "id": "C021",
+        "claim": "drivers.test.ts AC5 reads src/game.ts as text and uses a regex to require one exact import statement. It pins how game.ts imports the roster, not what the game does. Any behaviour-preserving refactor of game.ts (splitting it, importing via a content index, aliasing) fails this test.",
+        "files": [
+          "tests/content/drivers.test.ts",
+          "src/game.ts"
+        ]
+      },
+      {
+        "id": "C036",
+        "claim": "Three Hay Loop tests each copy the same centreline-analysis code: the wrapped `pt(i)`, segment `heading(i)` and lap length. Two of them also copy the CORNER_RADIUS/SPAN corner-run detector almost line for line. B11 (Pine Ridge, next in the backlog) will need the same analysis and can't import any of it, so it will make a fourth copy.",
+        "files": [
+          "tests/content/hay-loop-tight.test.ts",
+          "tests/content/hay-loop-corners.test.ts",
+          "tests/content/hay-loop.test.ts"
+        ]
+      },
+      {
+        "id": "C032",
+        "claim": "`countdownOnScreen` and `countdownClearance` in countdown.ts are dead in src/. game.ts now passes `COUNTDOWN_HALF_WIDTH` and `countdownFraming(view)` to the scene. The only importer of these two functions is tests/render/countdown-framing.test.ts, so removing them needs the owner.",
+        "files": [
+          "src/ui/countdown.ts",
+          "tests/render/countdown-framing.test.ts"
+        ]
+      },
+      {
+        "id": "C051",
+        "claim": "The frozen-format test 'ignores the reserved action bit when decoding' still expects bit 2 to decode as nothing. To keep it passing, decodeInputs sets `action` as a non-enumerable property. Any spread, structuredClone or JSON.stringify of a decoded frame drops the action without a sound, which is a trap for the next night that copies or records replay inputs (for example B13 rival boosts).",
+        "files": [
+          "tests/sim/replay.test.ts",
+          "src/sim/replay.ts",
+          "tests/sim/pickup-replay.test.ts"
+        ]
+      },
+      {
+        "id": "C052",
+        "claim": "Ten browser test files each copy the same ~17-line beforeAll/afterAll harness: mkdtemp, a vite build of harness/screens, serve, launch Chromium, then close and rm. tests/ui/hud-motion.ts already exports exactly this as a generic `setup()`, but its name and comment tie it to B09, so the next browser-test night will make an eleventh copy. Every file, and each of the 8 hud-motion files, also runs its own full vite build: about 18 builds per `pnpm test`.",
+        "files": [
+          "tests/ui/keycap-style.test.ts",
+          "tests/ui/track-card-press.test.ts",
+          "tests/ui/results-fit-phone.test.ts",
+          "tests/ui/keycap-legend-resize.test.ts",
+          "tests/ui/desktop-start-screen.test.ts",
+          "tests/ui/desktop-hud-scale.test.ts",
+          "tests/ui/countdown-clear-browser.test.ts",
+          "tests/ui/keycap-legend-slide.test.ts",
+          "tests/ui/desktop-hud.test.ts",
+          "tests/game/best-lap-e2e.test.ts",
+          "tests/ui/hud-motion.ts",
+          "tests/ui/locked-card-rest.test.ts"
+        ]
+      },
+      {
+        "id": "C059",
+        "claim": "Since C019/C038 were filed, the game-test harness has been copied into files those items don't list. esc() is now in 5 more files: the three B11 Pine Ridge tests, track-select-race and screen-change. runFrames is in 2 more. The stale `playerLivery` render mock is in 7 more files. B11 added a shared tests/game/pine-ridge-helpers.ts with setup()/button(), but every file that uses it still writes its own esc().",
+        "files": [
+          "tests/game/pine-ridge-unlock.test.ts",
+          "tests/game/pine-ridge-menu-return.test.ts",
+          "tests/game/pine-ridge-storage-blocked.test.ts",
+          "tests/game/track-select-race.test.ts",
+          "tests/game/screen-change.test.ts",
+          "tests/game/gamepad-menu.test.ts",
+          "tests/game/pause-action-latch.test.ts",
+          "tests/input/space-on-button.test.ts",
+          "tests/ui/title-panel.test.ts",
+          "tests/ui/track-select.test.ts",
+          "tests/game/chequer-after-slow-start.test.ts",
+          "tests/game/pine-ridge-helpers.ts"
+        ]
+      },
+      {
+        "id": "C022",
+        "claim": "The body-into-ground probe clipDepth(world, view) is implemented twice, with slightly different sampling (41 samples vs 81), in two sim tests. tests/sim/helpers.ts is the shared home for such geometry probes (propOverlap, circleOverlap and others).",
+        "files": [
+          "tests/sim/ramp-pose.test.ts",
+          "tests/sim/ramp-lip-roll.test.ts",
+          "tests/sim/helpers.ts"
+        ]
+      },
+      {
+        "id": "C037",
+        "claim": "hay-loop-bales.test.ts writes its own oriented-box corner function and SAT overlap test. tests/sim/helpers.ts already exports both as boxCorners and polygonOverlap, which the other prop-overlap tests use.",
+        "files": [
+          "tests/content/hay-loop-bales.test.ts",
+          "tests/sim/helpers.ts"
+        ]
+      },
+      {
+        "id": "C038",
+        "claim": "The three B07 best-lap tests copy their helpers. The m:ss.cc formatter `fmt` appears three times, `visibleNewBest` twice, and new-best-chip's `twinRace` repeats the loop of the shared twinPlayerInputs. All three also keep the stale `playerLivery` render mock. None of these files is among C019's six.",
+        "files": [
+          "tests/ui/new-best-chip.test.ts",
+          "tests/game/best-lap-persistence.test.ts",
+          "tests/game/best-lap-storage-blocked.test.ts",
+          "tests/game/helpers.ts"
+        ]
+      },
+      {
+        "id": "C039",
+        "claim": "Three keycap-legend tests each write their own matchMedia stub. Two of them are the same media-query evaluator, one with the device fixed and one taking it as a parameter. No shared stub exists in tests/ui/helpers.ts, so the next desktop or reduced-motion UI test (B08/B09 are in flight) will copy it a fourth time.",
+        "files": [
+          "tests/ui/keycap-legend.test.ts",
+          "tests/ui/keycap-legend-keys.test.ts",
+          "tests/ui/keycap-legend-slide-state.test.ts"
+        ]
+      },
+      {
+        "id": "C060",
+        "claim": "The happy-dom 'swap in a whole blocked Storage' trick was written twice in the same B11 PR. pine-ridge-next.test.ts builds its own version inline, though pine-ridge-helpers.ts exports blockStorage(writes) for exactly this.",
+        "files": [
+          "tests/content/pine-ridge-next.test.ts",
+          "tests/game/pine-ridge-helpers.ts"
+        ]
+      },
+      {
+        "id": "C066",
+        "claim": "Since C039 was filed, the hand-written matchMedia stub has been copied into five more test files that C039 doesn't list. There is still no shared stub, so B12 alone added three more (action-button, action-button-icon, race-stage-pickups).",
+        "files": [
+          "tests/ui/action-button.test.ts",
+          "tests/ui/action-button-icon.test.ts",
+          "tests/ui/race-stage-pickups.test.ts",
+          "tests/game/screen-change.test.ts",
+          "tests/game/chequer-after-slow-start.test.ts"
+        ]
+      }
+    ],
+    "chosen": [
+      {
+        "id": "C068",
+        "category": "duplication",
+        "files": [
+          "src/ui/title.css"
+        ],
+        "claim": "title.css has two desktop icon-size rules with the same two declarations: one for the padlock icon on a locked card and one for the RACE button's icon. A change to one desktop icon size can miss the other.",
+        "why": "Verified: title.css:290-293 and :306-309 have the same width/height declarations, and the only other .ui-icon rule in the file (:236) comes before both. The rules between them (:294-305) don't set icon size. Merging into one selector list at :290 keeps specificity and the cascade outcome, so computed styles are identical. It only deletes lines (about −4)."
+      },
+      {
+        "id": "C063",
+        "category": "docs",
+        "files": [
+          "src/sim/track.ts",
+          "src/sim/bot.ts",
+          "src/sim/car.ts"
+        ],
+        "claim": "The ramp-limit comments still promise that every full-speed jump lands inside the 25-unit run-out, but they assume dirt top speed 25. Since B12, a boosted car drives at BOOST_TOP_SPEED 32, and validateTrack does not check that. At the allowed maximum ramp (2 high, slope 0.32) a boosted jump is about 35 units long. A future track night that puts pickups near a big ramp would trust a guarantee the validator does not give.",
+        "why": "Verified: track.ts:30-31 and bot.ts:98 promise every full-speed jump lands inside the 25-unit run-out, but BOOST_TOP_SPEED 32 (car.ts:40-44, any surface) makes a maximal-ramp jump about 35 units long. This is comment-only: qualify the guarantee as 'unboosted' and note that boosts must be kept off ramp approaches, at track.ts:30-31 and bot.ts:98 (optionally track.ts:26 / car.ts:84). Reword inside the existing comment lines (net growth at most 1–2 lines). No code or number changes. It makes the next track or pickup night safer."
+      },
+      {
+        "id": "C064",
+        "category": "dead-code",
+        "files": [
+          "src/sim/track.ts"
+        ],
+        "claim": "Three track.ts type exports are only used inside track.ts: `CircleCollider`, `BoxCollider` and `ColliderGrid`. Nothing in src/, tests/, harness/, guardrails/ or spikes/ names them. car.ts uses only the `Collider` union.",
+        "why": "Verified: CircleCollider, BoxCollider and ColliderGrid are named only inside src/sim/track.ts. No tsconfig enables declaration emit, so a non-exported interface used in the exported Track/Collider types still typechecks. Types-only: emitted JS is unchanged and sim results stay bit-identical. Keep Collider, Track and the rest exported."
+      },
+      {
+        "id": "C067",
+        "category": "dead-code",
+        "files": [
+          "src/ui/stages/stage.ts"
+        ],
+        "claim": "The stage fixture helper `raceLayer` is exported, but only stage.ts itself calls it (from raceStage). No stage, test or harness file imports it. This is the same kind of leftover export as the closed C054 (`carOnTrack`).",
+        "why": "Verified: raceLayer (src/ui/stages/stage.ts:52) is called only at stage.ts:106. Every other match in the repo is an unrelated local variable, and nothing in harness/ or guardrails/ uses it. stage.ts is the fixture helper, not a *.stage.ts screen stage. Dropping the `export` keyword changes no stage DOM. Leave menuLayer exported."
+      },
+      {
+        "id": "C069",
+        "category": "performance",
+        "files": [
+          "src/input/gamepad.ts"
+        ],
+        "claim": "readGamepads() runs about twice per rendered frame: through input.read() on every sim tick and through confirm.poll() on every frame. Each call goes through connectedPads(), which builds a fresh `pads` array even when no pad is connected (the usual case on a phone), only to check its length and loop over it once.",
+        "why": "Performance: connectedPads (src/input/gamepad.ts:41-43) builds a new filtered array on every readGamepads call, about twice per frame (once per input read and once from confirm.poll), even with no pads. Fix: return the raw getGamepads() list (or [] when the API is missing or throws), loop it in readGamepads, skip entries failing `p && p.connected && p.mapping === 'standard'`, and return IDLE when none passed. Pads are visited in the same order with the same steer sum, clamp and OR logic, so the merged state is identical. Net src change about 0."
+      }
+    ],
+    "rejected": [
+      {
+        "id": "C026",
+        "reason": "CLAUDE.md's race-ui line is already fixed. What's left rewrites the owner's stated conventions (folder registration for cars and screens, and the planned cars/features layout). That is the owner's call, not an unattended refactor's."
+      },
+      {
+        "id": "C031",
+        "reason": "Real raw 844/390 literals in render. But reading the token adds imports and a constant in three render files, so src/ grows for a non-performance item. Pair it with a render feature night."
+      },
+      {
+        "id": "C041",
+        "reason": "Duplicate of C031 (same literals, same files), and rejected for the same net-growth reason."
+      },
+      {
+        "id": "C006",
+        "reason": "Already done: src/render/index.ts no longer re-exports frameWidthFor, LIGHT_DIRECTION, TOON_STEPS, attachOutline, groundMesh, outlinedFlatMesh or RenderRole. The item should be closed."
+      },
+      {
+        "id": "C047",
+        "reason": "The two outline fitters use different zero-extent guards in different places (1e-6 clamp feeding ox/oz vs `|| 1` only in scale). Staying bit-identical needs guard parameters or a wrapper, which cancels most of the saving. Do it when a third outline drawing arrives."
+      },
+      {
+        "id": "C055",
+        "reason": "Needs an edit to src/ui/stages/start.stage.ts, and screen stages are append-only tonight."
+      },
+      {
+        "id": "C004",
+        "reason": "Adds a helper and imports in src/sim to replace five one-line expressions on hot sim paths. src/ grows for no performance gain."
+      },
+      {
+        "id": "C008",
+        "reason": "The local helper adds about as many lines as it removes at two call sites. Cosmetic churn."
+      },
+      {
+        "id": "C009",
+        "reason": "Types-only alias move: one export plus three imports to delete two local aliases. Net growth for no gain."
+      },
+      {
+        "id": "C010",
+        "reason": "Types-only spelling change with zero net lines. Cosmetic churn."
+      },
+      {
+        "id": "C015",
+        "reason": "Couples the results-screen stripe rules into screens.css to save about four lines. Low value. Leave it for a night that works on the stripes."
+      },
+      {
+        "id": "C025",
+        "reason": "Without C055 (blocked by the stage edit) it leaves the bare 8 in start.stage.ts, and the new helper is net about zero lines. Do C025 and C055 together when stages may change."
+      },
+      {
+        "id": "C033",
+        "reason": "Moving msToTicks to format.ts needs a new import in countdown.ts: net about zero lines for two copies of a one-line expression. Low value."
+      },
+      {
+        "id": "C029",
+        "reason": "The sim barrel is the documented sole entry for other layers. Trimming its RNG and replay API would push future features into deep imports."
+      },
+      {
+        "id": "C044",
+        "reason": "Claim partly wrong: BOOST_TOP_SPEED and BOOST_TICKS are imported by src/sim/bot.ts. Refile it with only the unimported names (PICKUP_RADIUS, PICKUP_RESPAWN_TICKS)."
+      },
+      {
+        "id": "C046",
+        "reason": "Types-only: an interface for one inline type used twice. Net about zero lines, cosmetic."
+      },
+      {
+        "id": "C056",
+        "reason": "Real per-tick allocation. But trackPosition reads `prev` as the segment hint while the fix writes into it, and nearestGlobal needs a scratch object. Aliasing on the hottest sim path, where replays must stay bit-identical, deserves its own focused night, not a bundle."
+      },
+      {
+        "id": "C062",
+        "reason": "Speeds up stage fixtures, which never ship, not a player frame. It adds module-level cached state shared by every stage for no player-facing win."
+      },
+      {
+        "id": "C065",
+        "reason": "Saves about 4 lines and adds a shared helper with a four-argument signature. As the item says, it's only worth doing when a third pattern overlay arrives."
+      }
+    ],
+    "auditNotes": [],
+    "refactor": [
+      {
+        "id": "C068",
+        "status": "done",
+        "summary": "Merged the two identical desktop icon-size rules in src/ui/title.css into one rule with the selector list `.ui-start.is-desktop .ui-track-card__lock .ui-icon, .ui-start.is-desktop .ui-start__race .ui-icon` and deleted the duplicate. P1 DOM and computed styles match main."
+      },
+      {
+        "id": "C063",
+        "status": "done",
+        "summary": "Comment-only. The ramp-limit comments in track.ts (step-up slope and MAX_RAMP_HEIGHT), bot.ts:98 and car.ts:84 now say the run-out landing guarantee covers unboosted cars only. track.ts notes that a boosted car (BOOST_TOP_SPEED) can fly about 35 units off a maximal ramp, so boosts must stay clear of ramp approaches. No code or numbers changed."
+      },
+      {
+        "id": "C064",
+        "status": "done",
+        "summary": "Removed `export` from CircleCollider, BoxCollider and ColliderGrid in src/sim/track.ts. Collider, Track and the rest are still exported. Types only, so the emitted JS is unchanged."
+      },
+      {
+        "id": "C067",
+        "status": "done",
+        "summary": "Removed `export` from raceLayer in src/ui/stages/stage.ts. raceStage still calls it, and menuLayer stays exported."
+      },
+      {
+        "id": "C069",
+        "status": "done",
+        "summary": "readGamepads now loops over the raw getGamepads() list (via gamepadList, which returns [] when the API is missing or throws) and skips pads that aren't connected or standard. It returns IDLE when no pad passes, so it no longer builds a filtered array on every poll. Pad order, steer sum, clamp and OR logic are unchanged. Retry note: gate G1's only failure was a 5 s timeout in an existing Dust Bowl bot-race test. The test passes in about 1.5 s alone and in a full 876/876 run here, and tonight's sim changes are comments and type exports only, so it was most likely machine load. All checks now pass and P1/P2 match main."
+      }
+    ],
+    "limits": {
+      "pass": true,
+      "files": 6,
+      "lines": 46,
+      "srcAdded": 21,
+      "srcDeleted": 25,
+      "netSrc": -4,
+      "problems": []
+    }
+  },
+  "medianLapTimes": null,
+  "p95FrameTimeMs": null,
+  "triangleCount": null,
+  "bundleSizeBytes": null,
+  "diffSize": {
+    "files": 6,
+    "added": 21,
+    "deleted": 25
+  },
+  "usage": [
+    {
+      "phase": "survey-content",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 17057,
+      "numTurns": 11,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 26845,
+        "cache_read_input_tokens": 79831,
+        "output_tokens": 1451,
+        "output_tokens_details": {
+          "thinking_tokens": 441
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 26845,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.2597942
+    },
+    {
+      "phase": "survey-duplication",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 98874,
+      "numTurns": 50,
+      "usage": {
+        "input_tokens": 62,
+        "cache_creation_input_tokens": 137022,
+        "cache_read_input_tokens": 2912333,
+        "output_tokens": 9433,
+        "output_tokens_details": {
+          "thinking_tokens": 3241
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 137022,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 1.8675506
+    },
+    {
+      "phase": "survey-performance",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 75279,
+      "numTurns": 32,
+      "usage": {
+        "input_tokens": 42,
+        "cache_creation_input_tokens": 102749,
+        "cache_read_input_tokens": 1384998,
+        "output_tokens": 7232,
+        "output_tokens_details": {
+          "thinking_tokens": 2489
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 102749,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 1.2437995999999998
+    },
+    {
+      "phase": "survey-render",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 71316,
+      "numTurns": 27,
+      "usage": {
+        "input_tokens": 30,
+        "cache_creation_input_tokens": 93217,
+        "cache_read_input_tokens": 930373,
+        "output_tokens": 7438,
+        "output_tokens_details": {
+          "thinking_tokens": 3355
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 93217,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 1.0806905999999998
+    },
+    {
+      "phase": "survey-seams",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 91171,
+      "numTurns": 45,
+      "usage": {
+        "input_tokens": 42,
+        "cache_creation_input_tokens": 86872,
+        "cache_read_input_tokens": 1280734,
+        "output_tokens": 10351,
+        "output_tokens_details": {
+          "thinking_tokens": 2760
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 86872,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 1.1583108
+    },
+    {
+      "phase": "survey-sim",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 106225,
+      "numTurns": 28,
+      "usage": {
+        "input_tokens": 28,
+        "cache_creation_input_tokens": 111775,
+        "cache_read_input_tokens": 1002553,
+        "output_tokens": 10879,
+        "output_tokens_details": {
+          "thinking_tokens": 6340
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 111775,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 1.3124026
+    },
+    {
+      "phase": "survey-tests",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 83255,
+      "numTurns": 33,
+      "usage": {
+        "input_tokens": 22,
+        "cache_creation_input_tokens": 93148,
+        "cache_read_input_tokens": 588521,
+        "output_tokens": 9778,
+        "output_tokens_details": {
+          "thinking_tokens": 2932
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 93148,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 1.0585362
+    },
+    {
+      "phase": "survey-ui",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 93914,
+      "numTurns": 49,
+      "usage": {
+        "input_tokens": 42,
+        "cache_creation_input_tokens": 133139,
+        "cache_read_input_tokens": 1681999,
+        "output_tokens": 9765,
+        "output_tokens_details": {
+          "thinking_tokens": 4271
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 133139,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 1.5969798000000004
+    },
+    {
+      "phase": "audit",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 62403,
+      "numTurns": 15,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 48759,
+        "cache_read_input_tokens": 213787,
+        "output_tokens": 6477,
+        "output_tokens_details": {
+          "thinking_tokens": 2246
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 48759,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.5624174000000001
+    },
+    {
+      "phase": "build",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 201160,
+      "numTurns": 13,
+      "usage": {
+        "input_tokens": 24,
+        "cache_creation_input_tokens": 39226,
+        "cache_read_input_tokens": 382892,
+        "output_tokens": 6223,
+        "output_tokens_details": {
+          "thinking_tokens": 484
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 39226,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.5149423999999999
+    },
+    {
+      "phase": "retry",
+      "attempt": 2,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 72197,
+      "numTurns": 6,
+      "usage": {
+        "input_tokens": 8,
+        "cache_creation_input_tokens": 20451,
+        "cache_read_input_tokens": 104283,
+        "output_tokens": 2417,
+        "output_tokens_details": {
+          "thinking_tokens": 218
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 20451,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.2328366
+    },
+    {
+      "phase": "r1",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 28260,
+      "numTurns": 8,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 25999,
+        "cache_read_input_tokens": 79091,
+        "output_tokens": 3059,
+        "output_tokens_details": {
+          "thinking_tokens": 547
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 25999,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.2850302
+    },
+    {
+      "phase": "r2",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-sonnet-5-5",
+      "wallMs": 357129,
+      "numTurns": 70,
+      "usage": {
+        "input_tokens": 68,
+        "cache_creation_input_tokens": 155900,
+        "cache_read_input_tokens": 3023356,
+        "output_tokens": 48925,
+        "output_tokens_details": {
+          "thinking_tokens": 39330
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 155900,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 1.4153216000000002
+    },
+    {
+      "phase": "r3",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 35346,
+      "numTurns": 10,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 28133,
+        "cache_read_input_tokens": 107081,
+        "output_tokens": 3703,
+        "output_tokens_details": {
+          "thinking_tokens": 778
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 28133,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.3205882
+    },
+    {
+      "phase": "r4",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 26503,
+      "numTurns": 8,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 25966,
+        "cache_read_input_tokens": 79731,
+        "output_tokens": 2760,
+        "output_tokens_details": {
+          "thinking_tokens": 356
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 25966,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.2789142
+    },
+    {
+      "phase": "r5",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 35803,
+      "numTurns": 12,
+      "usage": {
+        "input_tokens": 12,
+        "cache_creation_input_tokens": 34207,
+        "cache_read_input_tokens": 111819,
+        "output_tokens": 3552,
+        "output_tokens_details": {
+          "thinking_tokens": 867
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 34207,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.3671078
+    },
+    {
+      "phase": "verify",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 9210,
+      "numTurns": 4,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 16259,
+        "cache_read_input_tokens": 27346,
+        "output_tokens": 734,
+        "output_tokens_details": {
+          "thinking_tokens": 198
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 16259,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.1502452
+    },
+    {
+      "phase": "judge",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 25225,
+      "numTurns": 13,
+      "usage": {
+        "input_tokens": 10,
+        "cache_creation_input_tokens": 28622,
+        "cache_read_input_tokens": 83065,
+        "output_tokens": 2668,
+        "output_tokens_details": {
+          "thinking_tokens": 366
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 28622,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.298989
+    },
+    {
+      "phase": "judgecheck",
+      "attempt": 1,
+      "exit": 0,
+      "class": "ok",
+      "model": "claude-opus-5-5",
+      "wallMs": 12572,
+      "numTurns": 5,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 11059,
+        "cache_read_input_tokens": 16729,
+        "output_tokens": 1231,
+        "output_tokens_details": {
+          "thinking_tokens": 197
+        },
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 11059,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "inference_geo": "global",
+        "iterations": [],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "costUsd": 0.11646179999999999
+    }
+  ],
+  "totalCostUsd": 14.12
+}

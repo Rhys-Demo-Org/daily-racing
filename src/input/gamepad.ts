@@ -29,38 +29,35 @@ function stickSteer(x: number): number {
   return Math.sign(x) * Math.min(1, (m - STICK_DEAD_ZONE) / (1 - STICK_DEAD_ZONE));
 }
 
-function connectedPads(): Gamepad[] {
+function gamepadList(): readonly (Gamepad | null)[] {
   if (typeof navigator === 'undefined' || typeof navigator.getGamepads !== 'function') return [];
-  let list: readonly (Gamepad | null)[];
   try {
-    list = navigator.getGamepads();
+    return navigator.getGamepads();
   } catch {
     // Blocked by the gamepad permissions policy (SecurityError): same as no pads.
     return [];
   }
-  const pads: Gamepad[] = [];
-  for (const p of list) if (p && p.connected && p.mapping === 'standard') pads.push(p);
-  return pads;
 }
 
 const held = (p: Gamepad, i: number): boolean => p.buttons[i]?.pressed === true;
 
 /** Every connected standard pad merged into one state (any pad can steer, accelerate or confirm). */
 export function readGamepads(): PadState {
-  const pads = connectedPads();
-  if (pads.length === 0) return IDLE;
+  let any = false;
   let steer = 0;
   let gas = false;
   let brake = false;
   let confirm = false;
-  for (const p of pads) {
+  for (const p of gamepadList()) {
+    if (!p || !p.connected || p.mapping !== 'standard') continue;
+    any = true;
     const dpad = (held(p, PAD_BUTTON.right) ? 1 : 0) - (held(p, PAD_BUTTON.left) ? 1 : 0);
     steer += dpad + stickSteer(p.axes[0] ?? 0);
     gas ||= held(p, PAD_BUTTON.gas);
     brake ||= held(p, PAD_BUTTON.brake);
     confirm ||= held(p, PAD_BUTTON.a);
   }
-  return { steer: clampSteer(steer), gas, brake, confirm };
+  return any ? { steer: clampSteer(steer), gas, brake, confirm } : IDLE;
 }
 
 export interface ConfirmEdge {

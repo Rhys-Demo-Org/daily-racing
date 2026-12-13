@@ -68,7 +68,7 @@ export function cameraAngles(camera: Camera): { pitchDeg: number; yawDeg: number
 }
 
 /** The follow camera. `follow` once per rendered frame; `snap` to jump without smoothing. */
-export interface CameraRig {
+interface CameraRig {
   readonly camera: PerspectiveCamera;
   /** Viewport size in CSS pixels; recomputes aspect and distance. */
   resize(width: number, height: number): void;

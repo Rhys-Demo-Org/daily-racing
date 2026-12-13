@@ -1,0 +1,33 @@
+{
+  "backlogId": null,
+  "title": "Dead CSS rule, unused exports dropped, static pickup matrices",
+  "summary": "Deletes a desktop HUD CSS rule that never changes a computed style. Drops five exports nothing imports (bestLapKey, hasFinished, CameraRig, DustPool, and CAR from the render barrel). On pickup tracks, the boxes and their shadows never move, so they stop recomposing their matrices every frame and the per-frame forEach closure goes. No sim file is touched, every value, DOM node and transform stays the same, and the gate names (createRaceScene, buildCar, createMaterials, playerLivery) stay exported.",
+  "acceptanceCriteria": [],
+  "closestExisting": [],
+  "items": [
+    "C071",
+    "C072",
+    "C074",
+    "C070",
+    "C077"
+  ],
+  "expectedFiles": [
+    "src/ui/hud.css",
+    "src/ui/best-laps.ts",
+    "src/content/tracks.ts",
+    "src/render/index.ts",
+    "src/render/camera.ts",
+    "src/render/dust.ts",
+    "src/render/scene.ts"
+  ],
+  "supersedes": [],
+  "playtest": {
+    "whatYoullSee": "Nothing should look or feel different. Tonight only drops unused exports, deletes one CSS rule that had no effect, and stops Dust Bowl's pickup boxes recomputing positions that never change.",
+    "howToTest": [
+      "Race Dust Bowl: the mustard pickup boxes and their shadows sit where they did. Drive through one and it vanishes, then comes back about 5 s later.",
+      "On a desktop browser (wide window), check that the BEST chip under TIME still has no top outline and tucks under the timer as before.",
+      "Set a new best lap: the NEW BEST chip slides out under BEST as before, and the time shows on the track card in the menu.",
+      "Finish Hay Loop and check that Pine Ridge still unlocks on the track select."
+    ]
+  }
+}

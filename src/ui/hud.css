@@ -151,10 +151,6 @@
 .ui-hud.is-desktop .ui-hud-pause {
   border-width: var(--desktop-outline);
 }
-/* The BEST chip keeps tucking under TIME with no top outline. */
-.ui-hud.is-desktop .ui-hud-best {
-  border-top: 0;
-}
 .ui-hud.is-desktop .ui-hud-panel {
   padding: var(--space-s2) var(--space-s3);
 }

@@ -1,0 +1,20 @@
+{
+  "reviewers": {
+    "R1": "ok",
+    "R2": "ok",
+    "R3": "ok",
+    "R4": "ok",
+    "R5": "ok"
+  },
+  "findings": [],
+  "rulings": [],
+  "fixes": [],
+  "notes": [],
+  "checked": {
+    "R1": 6,
+    "R2": 17,
+    "R3": 9,
+    "R4": 6,
+    "R5": 8
+  }
+}

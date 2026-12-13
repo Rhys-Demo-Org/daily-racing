@@ -39,7 +39,7 @@ function finishedKey(trackId: string): string {
  * Whether the player has ever finished a race on `trackId`. Storage can be missing (plain Node) or
  * blocked (private tabs), so every access, `window` included, is wrapped: a failure reads as not finished.
  */
-export function hasFinished(trackId: string): boolean {
+function hasFinished(trackId: string): boolean {
   try {
     return window.localStorage.getItem(finishedKey(trackId)) !== null;
   } catch {

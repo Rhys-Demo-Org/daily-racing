@@ -128,15 +128,18 @@ export function createRaceScene(layout: TrackLayout, liveries: readonly CarLiver
   shadows.add(...carShadows);
   carsGroup.add(...cars.map((c) => c.root));
 
-  // Pickups toggle visibility, so each is its own mesh (sharing one geometry) with its own shadow.
+  // Pickups toggle visibility, so each is its own mesh (sharing one geometry) with its own shadow;
+  // they never move, so their matrices are composed once.
   const pickupGeo = PICKUP.add(new MeshBuilder()).build();
   const pickupShadowGeo = new MeshBuilder().ground(placeShadow(PICKUP.shadow, 0, 0, 0), 0, 'ink').build();
   const pickupShadows = layout.pickups.map((p) => {
     const box = solidMesh(pickupGeo, mats, 'pickup');
     box.position.set(p.x, LAYER.ground, p.z);
+    box.matrixAutoUpdate = false; box.updateMatrix();
     pickups.add(box);
     const shadow = groundMesh(pickupShadowGeo, mats, 'pickup-shadow', LAYER.shadow);
     shadow.position.set(p.x, LAYER.shadow, p.z);
+    shadow.matrixAutoUpdate = false; shadow.updateMatrix();
     shadows.add(shadow);
     return shadow;
   });
@@ -171,10 +174,11 @@ export function createRaceScene(layout: TrackLayout, liveries: readonly CarLiver
     cars,
     update(views, dt, clearHalfWidthPx = 0, framing = 1, present) {
       if (present) {
-        pickups.children.forEach((box, i) => {
+        for (let i = 0; i < pickups.children.length; i++) {
+          const box = pickups.children[i] as Mesh;
           box.visible = present[i] !== false;
           (pickupShadows[i] as Mesh).visible = box.visible;
-        });
+        }
       }
       for (let i = 0; i < cars.length; i++) {
         const v = views[i];

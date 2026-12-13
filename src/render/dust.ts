@@ -29,7 +29,7 @@ export const DUST = {
 
 const PARKED_Y = -1000; // inactive puffs sit far below the ground, outside the camera frustum
 
-export interface DustPool {
+interface DustPool {
   readonly mesh: Mesh;
   readonly capacity: number;
   /** Number of live puffs. */

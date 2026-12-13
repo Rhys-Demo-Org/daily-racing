@@ -2,8 +2,8 @@
 // blocked (private tabs, sandboxed frames), so every access is wrapped: a failure reads as "no best"
 // and a write that fails is dropped.
 
-/** The localStorage key holding a track's best lap in ms. B08/B11 read the same key. */
-export function bestLapKey(trackId: string): string {
+/** The localStorage key holding a track's best lap in ms. */
+function bestLapKey(trackId: string): string {
   return `racer.bestLap.${trackId}`;
 }
 

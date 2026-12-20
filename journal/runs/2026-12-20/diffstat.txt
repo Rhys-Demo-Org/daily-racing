@@ -1,0 +1,5 @@
+2	0	src/render/car.ts
+2	0	src/render/outline.ts
+2	2	src/sim/pickups.ts
+3	8	src/ui/stages/stage.ts
+32	0	tests/render/car-static-matrices.test.ts

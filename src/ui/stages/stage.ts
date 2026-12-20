@@ -6,6 +6,7 @@ import { tokens, type PaletteName } from '@tokens';
 import { TRACKS } from '../../content/tracks.ts';
 import { trackLayout, type CarView, type RacerView, type RaceView } from '../../sim/index.ts';
 import { memoryBestLaps } from '../best-laps.ts';
+import { h } from '../dom.ts';
 import { createRaceUi, type RaceUi } from '../race-ui.ts';
 
 /** Renders one UI state into `root` (an empty, full-screen #app). Must be deterministic. */
@@ -42,18 +43,12 @@ export function collectStages(files: Readonly<Record<string, StageFile>>): Named
 
 /** The game's layer for menus (start screen) inside `root`. */
 export function menuLayer(root: HTMLElement): HTMLElement {
-  const layer = document.createElement('div');
-  layer.className = 'menu-layer';
-  root.append(layer);
-  return layer;
+  return root.appendChild(h('div', 'menu-layer'));
 }
 
 /** The game's race layer inside `root`. */
 export function raceLayer(root: HTMLElement): HTMLElement {
-  const layer = document.createElement('div');
-  layer.className = 'race-layer';
-  root.append(layer);
-  return layer;
+  return root.appendChild(h('div', 'race-layer'));
 }
 
 const noop = (): void => {};

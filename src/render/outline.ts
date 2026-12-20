@@ -86,11 +86,13 @@ function attachOutline(mesh: Mesh, mats: Materials, opts: { crease?: boolean } =
   const hull = new Mesh(g.hull, mats.hull);
   hull.userData.render = 'hull' satisfies RenderRole;
   hull.name = 'hull';
+  hull.matrixAutoUpdate = false; // identity local matrix; the world matrix still follows `mesh`
   mesh.add(hull);
   if (opts.crease !== false) {
     const lines = new LineSegments(g.crease, mats.crease);
     lines.userData.render = 'crease' satisfies RenderRole;
     lines.name = 'crease';
+    lines.matrixAutoUpdate = false;
     mesh.add(lines);
   }
   return mesh;

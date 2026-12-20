@@ -8,9 +8,9 @@
 import type { CarInput, PickupInstance } from './types.ts';
 
 /** A car's centre this close to a box (in units) takes it. */
-export const PICKUP_RADIUS = 2.5;
+const PICKUP_RADIUS = 2.5;
 /** Ticks a taken box stays away. */
-export const PICKUP_RESPAWN_TICKS = 300;
+const PICKUP_RESPAWN_TICKS = 300;
 /** Ticks one boost lasts. */
 export const BOOST_TICKS = 90;
 

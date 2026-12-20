@@ -197,6 +197,8 @@ export function buildCar(l: CarLivery, mats: Materials): CarObject {
     marker.position.y = CAR.markerHeight;
     // Tilt the slab so its face points at the camera: the ▼ reads at full size.
     marker.rotation.x = -(CAMERA.pitchDeg * Math.PI) / 180;
+    marker.updateMatrix(); // fixed relative to the car from here on
+    marker.matrixAutoUpdate = false;
     root.add(marker);
   }
   const car: CarObject = { root, body, roundel, marker, livery: { ...l } };

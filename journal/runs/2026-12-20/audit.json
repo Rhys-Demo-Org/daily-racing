@@ -1,0 +1,108 @@
+{
+  "verdict": "approve",
+  "rounds": 1,
+  "items": [
+    {
+      "id": "C079",
+      "verdict": "chosen",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C076",
+      "verdict": "chosen",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C044",
+      "verdict": "chosen",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C026",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C047",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C055",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C004",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C008",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C010",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C015",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C025",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C033",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C046",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C056",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C062",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C065",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    },
+    {
+      "id": "C073",
+      "verdict": "rejected",
+      "rounds": 1,
+      "waitsOn": null
+    }
+  ]
+}

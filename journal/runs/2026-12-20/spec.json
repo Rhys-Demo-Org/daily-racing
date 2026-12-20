@@ -1,0 +1,30 @@
+{
+  "backlogId": null,
+  "title": "Static car outline matrices, shorter stage layers, two dead exports",
+  "summary": "Ink hull and crease children never move relative to their parent, and the player's ▼ marker never moves relative to its car. Tonight we stop three.js from rebuilding their local matrices every frame: about 26 fewer matrix compositions per frame in a six-car race. The two stage layer builders now use the existing `h()` helper. `export` comes off the two pickup constants nothing imports. World matrices, the scene graph, stage DOM and sim values are all unchanged. The gates' scene walk compares matrixWorld, which three r186 still updates from the moving parent.",
+  "acceptanceCriteria": [],
+  "closestExisting": [],
+  "items": [
+    "C079",
+    "C076",
+    "C044"
+  ],
+  "expectedFiles": [
+    "src/render/outline.ts",
+    "src/render/car.ts",
+    "src/ui/stages/stage.ts",
+    "src/sim/pickups.ts",
+    "src/sim/car.ts"
+  ],
+  "supersedes": [],
+  "playtest": {
+    "whatYoullSee": "Nothing should look or feel different. Cars, their ink outlines, roundels and your red ▼ marker should look and move exactly as before, races should drive the same, and Dust Bowl pickups should behave as before.",
+    "howToTest": [
+      "Race any track and steer hard through corners and over a ramp: each car's black outline and crease lines stay glued to the body as it turns and pitches, with no lag or offset.",
+      "Watch your car's red ▼ marker for a full lap: it floats above your car at the same height and tilt, facing the camera, and follows the car everywhere.",
+      "Watch the AI cars' roundels and outlines while they overtake: everything moves with each car.",
+      "On Dust Bowl, drive through a pickup box, fire the boost, and drive past the box when it respawns: same timing and pickup radius as before.",
+      "Pause and resume a race, then finish it: the pause card and results screen look as before."
+    ]
+  }
+}

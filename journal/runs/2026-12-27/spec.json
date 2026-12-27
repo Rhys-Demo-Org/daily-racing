@@ -1,0 +1,25 @@
+{
+  "backlogId": null,
+  "title": "Allocation-free car tracking: reuse each car's TrackPos every tick",
+  "summary": "Tonight is the focused night earlier audits kept C056 for: the sim stops allocating a new TrackPos for every car on every tick. projectOnSegment, nearestLocal, nearestGlobal and trackPosition get an optional `out` that defaults to a fresh object, so existing callers and tests behave as before. stepCars passes car.pos as `out`; trackPosition reads prev.seg before writing, keeps the global candidate in a module scratch and copies it only if it wins. surfaceAt uses a scratch. The same arithmetic runs in the same order and only the destination object changes, so replays and bot laps stay bit-identical. Nothing holds a car.pos reference across ticks, and createCar keeps a fresh object per car.",
+  "acceptanceCriteria": [],
+  "closestExisting": [],
+  "items": [
+    "C056"
+  ],
+  "expectedFiles": [
+    "src/sim/track.ts",
+    "src/sim/car.ts"
+  ],
+  "supersedes": [],
+  "playtest": {
+    "whatYoullSee": "Nothing should look or feel different. Only the way the sim stores each car's position along the track changed (it reuses one object instead of making a new one every tick). Cars, bots, lap counting, positions and the minimap should behave exactly as before.",
+    "howToTest": [
+      "Race a full 3 laps on Dust Bowl: the lap counter, POS panel and results-screen order and times behave as before.",
+      "On Hay Loop, drive off onto the grass inside the hairpin and back onto the dirt: the car slows on grass, picks up on dirt, and the lap still counts normally.",
+      "Cut across between the two legs of the Hay Loop hairpin: you get no lap progress for it, and the position and minimap dot stay sane.",
+      "Watch the rival cars on Dust Bowl: they still take pickups, boost and pass the way they did before.",
+      "Pause, RESTART RACE, then RETRY from the results screen: every race starts cleanly from the grid."
+    ]
+  }
+}

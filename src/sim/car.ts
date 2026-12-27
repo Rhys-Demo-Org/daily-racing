@@ -292,7 +292,7 @@ export function stepCars(cars: readonly CarState[], inputs: readonly CarInput[],
   for (let k = 0; k < cars.length; k++) {
     const car = cars[k] as CarState;
     updateVertical(car, k, cars, track);
-    car.pos = trackPosition(track, car.x, car.z, car.pos);
+    trackPosition(track, car.x, car.z, car.pos, car.pos);
     car.surface = surfaceAt(track, car.pos, car.x, car.z);
   }
 }

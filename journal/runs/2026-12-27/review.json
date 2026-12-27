@@ -1,0 +1,51 @@
+{
+  "reviewers": {
+    "R1": "ok",
+    "R2": "ok",
+    "R3": "ok",
+    "R4": "ok",
+    "R5": "ok"
+  },
+  "findings": [
+    {
+      "id": "R5-1",
+      "reviewer": "R5",
+      "severity": "minor",
+      "file": "tests/sim/track-pos-reuse.test.ts",
+      "line": 31,
+      "claim": "The new test's `global` counter claims to prove the global re-acquire runs, but it only counts ticks where the global candidate lost. In those ticks `fresh.distance > halfWidth + 3`, so trackPosition returned `local`. The changed copy branch at src/sim/track.ts:566-570 (the global winner copied into `out === prev`) is not shown to run in this test. The only stepWorld test that reaches it (race.test.ts:170 'cutting across the infield') asserts nothing but `pos.s > 0.44 * L`, so the aliased copy of seg/lateral/distance has no exact pin.",
+      "evidence": "track-pos-reuse.test.ts:31 `if (fresh.distance > world.track.halfWidth + 3) global++;`. When global wins, trackPosition returns a distance ≤ halfWidth (track.ts:565 `if (global.distance > track.halfWidth) return local;`), so a tick on the copy branch never increments `global`, and `expect(global).toBeGreaterThan(0)` passes even if no tick ever reaches lines 566-570. Mutation to check: delete `local.lateral = global.lateral;` (track.ts:568). track.test.ts:271 only checks `.s` and `.distance` (and passes no `out`), and race.test.ts:185 only checks `.s`. Whether this suite catches the mutation then depends on weave() happening to land on the copy branch, which the test doesn't assert.",
+      "suggestedFix": "Count the branch that actually changed. Increment when the local candidate is beyond the margin and the result is on dirt: `if (nearestLocal(world.track, car.x, car.z, prev[i].seg).distance > world.track.halfWidth + 3 && fresh.distance <= world.track.halfWidth) global++;`. Or add a direct case next to track.test.ts:271 on hairpinTrack: `const prev = nearestGlobal(track, 100, 0); const want = trackPosition(track, 100, -15, { ...prev }); const got = trackPosition(track, 100, -15, prev, prev); expect(got).toBe(prev); expect(exactJson(got)).toBe(exactJson(want));`"
+    }
+  ],
+  "rulings": [
+    {
+      "id": "R5-1",
+      "status": "verified",
+      "method": "trace",
+      "testFile": null,
+      "trace": "track.ts:565: when the global candidate wins, trackPosition returns distance <= halfWidth. So track-pos-reuse.test.ts:31 `if (fresh.distance > halfWidth + 3) global++` only counts ticks where the global search ran and lost (the `return local` at :565). It never counts a tick on the copy branch (track.ts:566-570). To check this I ran a temporary probe (removed afterwards). It replays the exact scenario of track-pos-reuse.test.ts: seed 11, 6 cars, weave() for car 0, COUNTDOWN_TICKS+1800 ticks, every track. On each tick it counted cars whose nearestLocal(prev.seg).distance > halfWidth+3, split by whether trackPosition then returned distance <= halfWidth (copy branch) or not. Output: bends copy 0 lost 1507; dust-bowl copy 0 lost 1751; hay-loop copy 0 lost 350; pine-ridge copy 0 lost 1751. So the new suite never reaches the aliased copy of seg/s/lateral/distance into out===prev, though its comment says that is the point. A mutation there, such as deleting `local.lateral = global.lateral;`, would not be caught by this test. The other unit coverage is race.test.ts:185, which checks only `.s`.",
+      "reason": "Confirmed by running the test's own scenario. The global-copy branch, the one aliasing-sensitive change tonight, is reached 0 times in the new test, and the `global > 0` assertion only proves the losing path ran. Fixing it means adding coverage only, with no behaviour change."
+    }
+  ],
+  "fixes": [
+    {
+      "id": "R5-1",
+      "status": "fixed",
+      "summary": "The finding is real: the existing track-pos-reuse test never reaches the branch where the global re-acquire wins and its result is copied into `out`. That branch is track.ts, trackPosition, the `local.seg/s/lateral/distance = global.*` lines. Mutating those lines left that suite green. I fixed it with coverage only, with no src/ change: a new file, tests/sim/track-pos-reacquire-copy.test.ts, on the hairpin fixture (from leg A at (100,0) to leg B's dirt at (100,-15)). Its first case asserts that the input really takes the copy branch: nearestLocal from the old segment is more than halfWidth+3 away, and nearestGlobal is at most halfWidth away. Its second case passes out === prev, as stepCars does, and checks that the returned object is prev and is bit-exact (exactJson) equal to a fresh nearestGlobal and to a trackPosition call with no out. Its third case passes a separate out, checks the same exact result, and checks that prev is unchanged. Red/green: the file passes with the current code. Deleting `local.lateral = global.lateral;`, `local.seg = global.seg;` or `local.distance = global.distance;` makes it fail, while track-pos-reuse.test.ts stays green in all three cases. pnpm typecheck passes, and pnpm test passes: 162 files, 883 tests.",
+      "tests": [
+        "tests/sim/track-pos-reacquire-copy.test.ts"
+      ],
+      "commit": "1391f0c10c54ebd9f5f2d970e63570277560a019",
+      "kept": true
+    }
+  ],
+  "notes": [],
+  "checked": {
+    "R1": 8,
+    "R2": 19,
+    "R3": 8,
+    "R4": 5,
+    "R5": 9
+  }
+}

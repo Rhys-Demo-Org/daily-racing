@@ -480,19 +480,28 @@ function closest(t: Track, i: number, x: number, z: number): number {
   return (x - seg.px) * (x - seg.px) + (z - seg.pz) * (z - seg.pz);
 }
 
-/** Projects (x, z) onto one segment of the centreline. */
-export function projectOnSegment(track: Track, segment: number, x: number, z: number): TrackPos {
+const newPos = (): TrackPos => ({ seg: 0, s: 0, lateral: 0, distance: 0 });
+/** Module scratch for the global candidates of trackPosition and surfaceAt. */
+const globalPos = newPos();
+
+/** Projects (x, z) onto one segment of the centreline, written to `out` (the hot path passes a
+ * reused object). */
+export function projectOnSegment(track: Track, segment: number, x: number, z: number, out: TrackPos = newPos()): TrackPos {
   const i = ((segment % track.count) + track.count) % track.count;
   closest(track, i, x, z);
   const { dx, dz, px, pz } = seg;
   // Right of the driving direction is (−dz, dx) / len.
   const lateral = ((x - px) * -dz + (z - pz) * dx) / Math.sqrt(dx * dx + dz * dz);
   const s = (i + seg.u) * track.spacing;
-  return { seg: i, s: s >= track.length ? s - track.length : s, lateral, distance: Math.hypot(x - px, z - pz) };
+  out.seg = i;
+  out.s = s >= track.length ? s - track.length : s;
+  out.lateral = lateral;
+  out.distance = Math.hypot(x - px, z - pz);
+  return out;
 }
 
 /** Exhaustive nearest-centreline search. Use only when there is no previous position to start from. */
-export function nearestGlobal(track: Track, x: number, z: number): TrackPos {
+export function nearestGlobal(track: Track, x: number, z: number, out?: TrackPos): TrackPos {
   let best = 0;
   let bestD2 = closest(track, 0, x, z);
   for (let i = 1; i < track.count; i++) {
@@ -502,7 +511,7 @@ export function nearestGlobal(track: Track, x: number, z: number): TrackPos {
       bestD2 = d2;
     }
   }
-  return projectOnSegment(track, best, x, z);
+  return projectOnSegment(track, best, x, z, out);
 }
 
 /** Half-width (in segments) of the window the local search scans around its centre. */
@@ -516,7 +525,7 @@ const LOCAL_MAX_STEPS = 16;
  * It follows the closest *connected* piece of track, so on a hairpin or crossing it never jumps to
  * the other leg just because that leg is geometrically closer.
  */
-export function nearestLocal(track: Track, x: number, z: number, hintSeg: number): TrackPos {
+export function nearestLocal(track: Track, x: number, z: number, hintSeg: number, out?: TrackPos): TrackPos {
   const n = track.count;
   let best = ((hintSeg % n) + n) % n;
   let bestD = Math.sqrt(closest(track, best, x, z));
@@ -535,7 +544,7 @@ export function nearestLocal(track: Track, x: number, z: number, hintSeg: number
     }
     if (Math.abs(bestOffset) < LOCAL_WINDOW) break;
   }
-  return projectOnSegment(track, best, x, z);
+  return projectOnSegment(track, best, x, z, out);
 }
 
 /** Distance beyond the track edge after which tracking may re-acquire elsewhere (see below). */
@@ -546,13 +555,19 @@ const REACQUIRE_MARGIN = 3;
  * well off that piece of track but standing on dirt somewhere else (it cut across or spun onto
  * another leg). Then we re-acquire globally. Lap counting requires sectors in order, so such a
  * jump never earns progress; it only keeps tracking sane. A car on grass between two legs never
- * re-acquires, so tracking does not hop across a hairpin.
+ * re-acquires, so tracking does not hop across a hairpin. The result is written to `out`, which may
+ * be `prev` itself (its segment is read before anything is written).
  */
-export function trackPosition(track: Track, x: number, z: number, prev: TrackPos): TrackPos {
-  const local = nearestLocal(track, x, z, prev.seg);
+export function trackPosition(track: Track, x: number, z: number, prev: TrackPos, out?: TrackPos): TrackPos {
+  const local = nearestLocal(track, x, z, prev.seg, out);
   if (local.distance <= track.halfWidth + REACQUIRE_MARGIN) return local;
-  const global = nearestGlobal(track, x, z);
-  return global.distance <= track.halfWidth ? global : local;
+  const global = nearestGlobal(track, x, z, globalPos);
+  if (global.distance > track.halfWidth) return local;
+  local.seg = global.seg;
+  local.s = global.s;
+  local.lateral = global.lateral;
+  local.distance = global.distance;
+  return local;
 }
 
 /**
@@ -563,7 +578,7 @@ export function trackPosition(track: Track, x: number, z: number, prev: TrackPos
 export function surfaceAt(track: Track, pos: TrackPos, x: number, z: number): Surface {
   if (Math.abs(pos.lateral) <= track.halfWidth) return 'dirt';
   if (pos.distance > track.halfWidth + REACQUIRE_MARGIN) return 'grass';
-  return nearestGlobal(track, x, z).distance <= track.halfWidth ? 'dirt' : 'grass';
+  return nearestGlobal(track, x, z, globalPos).distance <= track.halfWidth ? 'dirt' : 'grass';
 }
 
 export interface Ground {

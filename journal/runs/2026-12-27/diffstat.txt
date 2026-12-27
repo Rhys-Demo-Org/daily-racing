@@ -1,0 +1,4 @@
+1	1	src/sim/car.ts
+28	13	src/sim/track.ts
+39	0	tests/sim/track-pos-reacquire-copy.test.ts
+38	0	tests/sim/track-pos-reuse.test.ts
